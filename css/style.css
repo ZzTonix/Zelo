@@ -92,7 +92,7 @@
         .brand-wordmark {
             display: flex;
             align-items: center;
-            font-family: 'Space Grotesk', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+            font-family: 'Figtree', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
             font-size: 31px;
             line-height: 1;
             letter-spacing: 0;
@@ -1057,7 +1057,7 @@
     
 .brand-logo{aspect-ratio:720/329}
 /* ===== Zelo redesign: caderno de contas, superficies quentes, acento roxo so no que importa ===== */
-:root{--font-serif:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--font-ui:var(--font-serif);
+:root{--font-serif:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--font-ui:var(--font-serif);
 --bg-app:#f6f4ef;--bg-card:#fdfcf9;--bg-subtle:#f0ede6;--text-main:#1f1b16;--text-muted:#5e554a;--text-light:#6d6458;
 --border-soft:rgba(31,27,22,.09);--radius-lg:16px;--radius-md:10px;--radius-sm:8px;--ease:cubic-bezier(.22,1,.36,1)}
 html,body{font-size:15px;line-height:1.45;letter-spacing:0;font-weight:400}
@@ -1228,39 +1228,63 @@ html[data-theme="dark"] ::placeholder{color:#a39a8c}
 html[data-theme="dark"] .btn-danger{background:#be123c}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .btn-danger{background:#be123c}}
 
-/* ===== Zelô: ajustes gerais ===== */
-body { font-variant-numeric: tabular-nums; padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
-.app-header { position: sticky; top: 0; z-index: 60; padding-top: env(safe-area-inset-top, 0px); }
+/* Lista de despesas: texto em cima, valor e ações embaixo */
+#expensesListContainer .list-item-card { position: relative; flex-wrap: wrap; row-gap: 8px; }
+#expensesListContainer .item-meta { flex: 1 0 100%; padding-right: 28px; }
+#expensesListContainer .item-title { white-space: normal; overflow-wrap: anywhere; }
+#expensesListContainer .badge { white-space: normal; max-width: 100%; }
+#expensesListContainer .item-right { width: 100%; justify-content: flex-end; }
+#expensesListContainer .item-value { margin-right: auto; }
+.ref-info { position: absolute; top: 10px; right: 10px; text-align: right; }
+.ref-info summary { list-style: none; cursor: pointer; width: 28px; height: 28px; margin-left: auto; border-radius: 50%; border: 1.5px solid currentColor; color: var(--text-muted); font: 600 13px/25px var(--font-ui); text-align: center; }
+.ref-info summary::-webkit-details-marker { display: none; }
+.ref-info div { position: relative; z-index: 5; margin-top: 4px; padding: 6px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-soft); color: var(--text-main); font-size: 12px; width: max-content; max-width: 230px; }
+
+.tips-sheet { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+.tips-sheet img { align-self: center; border-radius: 8px; }
+.tips-sheet textarea { font-size: 12px; word-break: break-all; }
+.tips-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tips-choice .btn { width: 100%; height: 48px; margin: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
+#pixBox { display: flex; flex-direction: column; gap: 10px; }
+#pixBox[hidden] { display: none; }
+.inv-list { max-height: 45vh; overflow-y: auto; margin: 10px 0; }
+.inv-row { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+.inv-row span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.inv-row small { display: block; color: var(--text-muted); }
+/* código Pix escondido (fora da tela, para a cópia continuar funcionando) */
+#pixCode { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.inv-row { flex-wrap: wrap; }
+.inv-row label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.inv-row input[type="checkbox"] { width: 24px; height: 24px; }
+.inv-row select { flex: 1 0 100%; }
+/* celulares com notch */
+.app-header { padding-top: env(safe-area-inset-top, 0px); }
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: content-box; }
 .modal-card { margin-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* acabamento: cantos, tamanhos, quebras e números */
+body { font-variant-numeric: tabular-nums; }
 .card, .hero-card { border-radius: 14px; }
 .btn, input, select, textarea, .badge { border-radius: 10px; }
 .card-title { font-size: 16px; }
 .field-label { font-size: 13px; }
 .btn, .badge { white-space: nowrap; }
 .btn { flex-shrink: 0; }
-.badge[hidden] { display: none; }
-.btn-indigo-sm { white-space: nowrap; flex-shrink: 0; border-radius: 10px; }
-
-/* Zezé no cabeçalho */
+.app-header { position: sticky; top: 0; z-index: 60; }
 .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 .header-actions .zla-fab { position: static; width: 40px; height: 40px; flex: 0 0 40px; box-shadow: none; }
 .header-actions .zla-fab.is-away { display: none; }
+.badge[hidden] { display: none; }
+.btn-indigo-sm { white-space: nowrap; flex-shrink: 0; border-radius: 10px; }
 
-/* Lançamento rápido: formulário enxuto, atalhos e ajuda inicial */
-#quickCard:not(.show-more) .q-more, #incomeCard:not(.show-more) .q-more { display: none !important; }
-#incomeCard:not(.show-more) .income-grid { grid-template-columns: 1fr; }
+/* formulário enxuto */
+#quickCard:not(.show-more) .q-more { display: none !important; }
+/* ajuda só na primeira utilização */
 body.has-data [data-i18n="expQuickSub"], body.has-data [data-i18n="expMultiBadge"], body.has-data [data-i18n="incNewSub"], body.has-data [data-i18n="goalsSub"] { display: none; }
-#freqChips { display: flex; flex-wrap: wrap; gap: 6px; }
-.freq-chip { border: 1px solid var(--tint-border); background: var(--tint-bg); color: var(--text-main); border-radius: 10px; padding: 8px 12px; font: 500 13px var(--font-ui); cursor: pointer; }
-#freqChips:empty, #dailyCards:empty { display: none; }
-
-/* Lista de despesas */
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .list-item-card.row-compact { position: relative; flex-wrap: wrap; row-gap: 0; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-meta { flex: 1 0 100%; margin-top: 10px; padding-right: 36px; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .badge { white-space: normal; max-width: 100%; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-right { width: 100%; justify-content: flex-end; margin-top: 8px; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-meta .item-title, :is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-value { display: none; }
+/* lista compacta */
+#expensesListContainer .list-item-card { row-gap: 0; }
 .item-summary { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 0; text-align: left; font: inherit; color: var(--text-main); cursor: pointer; }
 .item-ico { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; }
 .item-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1268,134 +1292,33 @@ body.has-data [data-i18n="expQuickSub"], body.has-data [data-i18n="expMultiBadge
 .item-text strong { display: block; font-size: 14px; font-weight: 600; }
 .item-text small { display: block; font-size: 12px; color: var(--text-muted); }
 .item-summary b { font-size: 17px; white-space: nowrap; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-summary ~ .item-meta, :is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-summary ~ .item-right, :is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-summary ~ .ref-info { display: none; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-summary[aria-expanded="true"] ~ .item-meta, :is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-summary[aria-expanded="true"] ~ .ref-info { display: block; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-summary[aria-expanded="true"] ~ .item-right { display: flex; }
-:is(#expensesListContainer, #incomeListContainer, #investmentsListContainer) .row-compact .item-summary ~ .item-meta { margin-top: 10px; padding-right: 36px; }
-.ref-info { margin: 8px 0 0 auto; text-align: right; }
-.ref-info summary { list-style: none; cursor: pointer; width: 28px; height: 28px; margin-left: auto; border-radius: 50%; border: 1.5px solid currentColor; color: var(--text-muted); font: 600 13px/25px var(--font-ui); text-align: center; }
-.ref-info summary::-webkit-details-marker { display: none; }
-.ref-info div { position: relative; z-index: 5; margin-top: 4px; padding: 6px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-soft); color: var(--text-main); font-size: 12px; width: max-content; max-width: 230px; }
+#expensesListContainer .item-summary ~ .item-meta, #expensesListContainer .item-summary ~ .item-right, #expensesListContainer .item-summary ~ .ref-info { display: none; }
+#expensesListContainer .item-summary[aria-expanded="true"] ~ .item-meta, #expensesListContainer .item-summary[aria-expanded="true"] ~ .ref-info { display: block; }
+#expensesListContainer .item-summary[aria-expanded="true"] ~ .item-right { display: flex; }
+#expensesListContainer .item-summary ~ .item-meta { margin-top: 10px; padding-right: 36px; }
+#expensesListContainer .item-meta .item-title, #expensesListContainer .item-value { display: none; }
+#expensesListContainer .item-right { margin-top: 8px; }
+#expensesListContainer .ref-info { position: static; margin-left: auto; margin-top: 8px; }
 .undo-bar { position: fixed; left: 16px; right: 16px; bottom: calc(var(--nav-height) + 12px + env(safe-area-inset-bottom, 0px)); max-width: 420px; margin: 0 auto; z-index: 95; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #2b2633; color: #fff; font-size: 14px; }
 .undo-bar button { background: none; border: 0; color: #c4b5fd; font: 600 14px var(--font-ui); cursor: pointer; }
+
+/* uso diário */
+#freqChips { display: flex; flex-wrap: wrap; gap: 6px; }
+#freqChips:empty, #dailyCards:empty { display: none; }
+#dailyCards { display: flex; flex-direction: column; gap: 12px; }
+.freq-chip { border: 1px solid var(--tint-border); background: var(--tint-bg); color: var(--text-main); border-radius: 10px; padding: 8px 12px; font: 500 13px var(--font-ui); cursor: pointer; }
+.sum-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; }
+.sum-line small { display: block; font-size: 12px; color: var(--text-muted); }
+.sum-line b { white-space: nowrap; }
+
+/* filtros e importação dentro do cartão de total */
 .filter-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .filter-stack > * { width: 100%; }
 .import-btn { display: block; width: 100%; margin-top: 8px; text-align: center; cursor: pointer; box-sizing: border-box; }
 
-/* Tela Geral: fatura e contas a vencer */
-#dailyCards { display: flex; flex-direction: column; gap: 12px; }
-.sum-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; }
-.sum-line small { display: block; font-size: 12px; color: var(--text-muted); }
-.sum-line b { white-space: nowrap; }
 .sum-card summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
 .sum-card summary::-webkit-details-marker { display: none; }
 .sum-card summary h2 { flex: 1; margin: 0; }
 .sum-card summary b { white-space: nowrap; }
 .sum-card summary::after { content: ""; width: 7px; height: 7px; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .sum-card[open] summary::after { transform: rotate(225deg); }
-
-/* Importar fatura: só a lista rola; título e botões ficam fixos */
-.inv-sheet { display: flex; flex-direction: column; gap: 10px; height: 88vh; height: 88dvh; overflow: hidden; }
-.inv-head { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.inv-head .input-control { width: 100%; min-width: 0; }
-.inv-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.inv-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-soft); }
-.inv-row input[type="checkbox"] { width: 24px; height: 24px; }
-.inv-name { grid-column: 2 / -1; width: 100%; }
-.inv-row small { grid-column: 2 / -1; color: var(--text-muted); overflow-wrap: anywhere; }
-.inv-row select { grid-column: 2; min-width: 0; }
-.inv-row b { white-space: nowrap; }
-.inv-foot { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
-
-/* Gorjetas (o código Pix fica fora da tela, para a cópia funcionar) */
-.tips-sheet { display: flex; flex-direction: column; gap: 10px; text-align: center; }
-.tips-sheet img { align-self: center; border-radius: 8px; }
-.tips-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.tips-choice .btn { width: 100%; height: 48px; margin: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
-#pixBox { display: flex; flex-direction: column; gap: 10px; }
-#pixBox[hidden] { display: none; }
-#pixCode { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-
-/* Patrimônio */
-#initCard[hidden], #wealthCompare[hidden] { display: none; }
-.hero-btn { width: 100%; margin-top: 10px; background: rgba(255,255,255,0.1); color: #fff; }
-#historyRangeBar { flex-wrap: wrap; }
-.hist-row { cursor: pointer; }
-.hist-detail { padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 10px; font-size: 13px; }
-.hist-detail div { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
-.goal-plan { margin-top: 8px; padding: 10px; border-radius: 10px; background: var(--tint-bg); color: var(--text-main); font-size: 13px; }
-#histSummaryIncome, #histSummaryExpense, #histSummaryBalance { white-space: nowrap; font-size: 12px !important; letter-spacing: -0.2px; }
-
-/* Etiquetas de categoria nos dois temas */
-.cat-badge { background: var(--cb); color: var(--cf); }
-html[data-theme="dark"] .cat-badge { background: color-mix(in srgb, var(--cc) 24%, transparent); color: var(--text-main); }
-@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .cat-badge { background: color-mix(in srgb, var(--cc) 24%, transparent); color: var(--text-main); } }
-
-/* Investir */
-#invAddCard[hidden], #invNewBtn[hidden], #divHistoryCard[hidden] { display: none; }
-body.has-inv [data-i18n="invAddCardHint"], body.has-inv #initPortfolioCard .card-sub { display: none; }
-.inv-ico { background: var(--tint-bg); color: var(--primary-text); font-weight: 700; }
-.div-bars { display: grid; gap: 8px; align-items: end; margin-top: 12px; text-align: center; }
-.div-bars div { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
-.div-bars span, .div-bars small { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
-.div-bars i { display: block; min-height: 2px; border-radius: 6px 6px 0 0; background: var(--pos-text); }
-.div-pills { flex-wrap: wrap; margin-top: 10px; }
-.div-total { display: flex; justify-content: space-between; margin-top: 12px; font-size: 13px; }
-.div-total b { color: var(--pos-text); }
-.div-bars.is-dense { gap: 3px; }
-.div-bars.is-dense small { overflow: visible; min-height: 14px; display: flex; justify-content: center; }
-.div-bars i { width: 100%; max-width: 48px; margin: 0 auto; }
-.div-bars small { height: 14px; line-height: 14px; }
-.div-bars.is-dense span { display: none; }
-.div-waiting { display: flex; justify-content: space-between; align-items: center; gap: 12px; opacity: 0.72; border-style: dashed; font-size: 14px; }
-
-/* gráfico de categorias: a legenda é o filtro */
-.cat-row { display: block; width: 100%; background: none; border: 0; padding: 4px 0; font: inherit; color: var(--text-main); text-align: left; cursor: pointer; }
-.cat-line { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 12.5px; font-weight: 600; }
-.cat-check { width: 16px; height: 16px; flex: none; border-radius: 5px; border: 1.5px solid var(--text-muted); }
-.cat-row[aria-pressed="true"] .cat-check { background: var(--primary-text) linear-gradient(var(--bg-card), var(--bg-card)) center / 6px 6px no-repeat; border-color: var(--primary-text); }
-.cat-row[aria-pressed="false"] { opacity: 0.55; }
-.cat-name { flex: 1; min-width: 0; }
-.cat-val { color: var(--danger); white-space: nowrap; }
-.cat-row .bar-track { display: block; }
-
-/* aba Geral: sem mês repetido nem segundo "ver tudo" */
-#overviewMonthChip, #shortcutAllExpenses { display: none; }
-
-/* etiquetas como texto limpo, sem caixas */
-.badge { background: transparent !important; border: 0 !important; padding: 0 !important; font-weight: 500 !important; font-size: 12px !important; color: var(--text-muted) !important; }
-.hero-card .badge, [class^="hero-"] .badge { color: #fff !important; opacity: 0.8; }
-
-/* "Contabilizada": texto com marca, continua clicável */
-button[role="switch"][data-action^="toggle"] { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; min-height: 32px; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--pos-text) !important; }
-button[role="switch"][data-action^="toggle"] .count-toggle-sw { display: none; }
-button[role="switch"][data-action^="toggle"]::before { content: "✓"; }
-button[role="switch"][data-action^="toggle"][aria-checked="false"] { color: var(--text-muted) !important; }
-button[role="switch"][data-action^="toggle"][aria-checked="false"]::before { content: "○"; }
-/* períodos dos gráficos: abas sublinhadas */
-.range-pills, #historyRangeBar { display: flex; flex-wrap: nowrap; gap: 0; padding: 0; background: transparent; border: 0; border-bottom: 1px solid var(--border-soft); border-radius: 0; overflow: visible; }
-.range-pills .range-pill, .range-pills .range-pill.is-active { flex: 1; min-width: 0; min-height: 36px; padding: 8px 2px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 12px; white-space: nowrap; color: var(--text-muted); }
-.range-pills .range-pill.is-active { color: var(--primary-text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--primary-text); }
-
-/* legenda do gráfico com marcação leve */
-.cat-row .cat-check, .cat-row[aria-pressed="true"] .cat-check { width: 14px; height: auto; border: 0; background: none; font-size: 13px; line-height: 16px; }
-.cat-row[aria-pressed="true"] .cat-check::before { content: "✓"; color: var(--primary-text); }
-.cat-row[aria-pressed="false"] .cat-check::before { content: "○"; color: var(--text-muted); }
-.cat-row[aria-pressed="false"] .cat-name { text-decoration: line-through; }
-
-/* Investir sem ativos: boas-vindas e, depois, só o caminho escolhido */
-.inv-welcome { display: none; flex-direction: column; gap: 8px; text-align: center; padding: 36px 20px; }
-.inv-welcome-icon { font-size: 44px; color: var(--primary-text); }
-.inv-welcome p { font-size: 13px; color: var(--text-muted); margin: 0 0 12px; }
-.inv-welcome .btn { width: 100%; }
-#panel-invest[data-start="welcome"] > :not(.inv-welcome) { display: none !important; }
-#panel-invest[data-start="welcome"] > .inv-welcome { display: flex; }
-#panel-invest[data-start="add"] > :not(#invAddCard):not(.inv-back) { display: none !important; }
-#panel-invest[data-start="init"] > :not(#initPortfolioCard):not(.inv-back) { display: none !important; }
-.inv-back { display: none; align-self: flex-start; }
-#panel-invest[data-start="add"] > .inv-back, #panel-invest[data-start="init"] > .inv-back { display: inline-flex; }
-
-/* gráficos: anel fino e barras finas */
-.donut text { font-family: var(--font-ui); }
-.div-bars i { max-width: 10px; border-radius: 99px; }
-.div-bars { background: repeating-linear-gradient(to bottom, transparent 0 23px, var(--border-soft) 23px 24px) top / 100% 72px no-repeat; }

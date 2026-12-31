@@ -1432,6 +1432,10 @@ window.zeloTicker = function (raw, list) {
             Object.keys(I18N_EXTRA14[lg]).forEach(function (k) { I18N[lg][k] = I18N_EXTRA14[lg][k]; });
         });
 
+        var I18N_INV = {"pt-BR": {"invBtn": "Importar fatura (.csv / .xlsx)", "invReview": "Revisar fatura", "invCardLabel": "Cartão", "invMonth": "Mês da fatura", "invOk": "Lançar selecionadas", "invCancel": "Cancelar", "invNoMonth": "Escolha o mês da fatura.", "invDone": "{n} despesa(s) lançada(s).", "invEmpty": "Não encontrei despesas com data, descrição e valor.", "invFail": "Não consegui ler o arquivo (limite: 2 MB e 3.000 linhas).", "invDup": "já lançada", "invNext": "+{n} parcelas futuras", "invCat": "Categoria de", "pixDone": "Código Pix copiado.", "pixCopy": "Copiar código Pix", "tipsClose": "Fechar", "tipsKofi": "Ko-fi"}, "en": {"invBtn": "Import statement (.csv / .xlsx)", "invReview": "Review statement", "invCardLabel": "Card", "invMonth": "Statement month", "invOk": "Add selected", "invCancel": "Cancel", "invNoMonth": "Choose the statement month.", "invDone": "{n} expense(s) added.", "invEmpty": "No expenses with date, description and amount found.", "invFail": "Could not read the file (limit: 2 MB and 3,000 rows).", "invDup": "already added", "invNext": "+{n} future installments", "invCat": "Category of", "pixDone": "Pix code copied.", "pixCopy": "Copy Pix code", "tipsClose": "Close", "tipsKofi": "Ko-fi"}, "es": {"invBtn": "Importar extracto (.csv / .xlsx)", "invReview": "Revisar extracto", "invCardLabel": "Tarjeta", "invMonth": "Mes del extracto", "invOk": "Añadir seleccionadas", "invCancel": "Cancelar", "invNoMonth": "Elige el mes del extracto.", "invDone": "{n} gasto(s) añadido(s).", "invEmpty": "No encontré gastos con fecha, descripción y valor.", "invFail": "No pude leer el archivo (límite: 2 MB y 3.000 filas).", "invDup": "ya registrado", "invNext": "+{n} cuotas futuras", "invCat": "Categoría de", "pixDone": "Código Pix copiado.", "pixCopy": "Copiar código Pix", "tipsClose": "Cerrar", "tipsKofi": "Ko-fi"}, "de": {"invBtn": "Abrechnung importieren (.csv / .xlsx)", "invReview": "Abrechnung prüfen", "invCardLabel": "Karte", "invMonth": "Abrechnungsmonat", "invOk": "Ausgewählte buchen", "invCancel": "Abbrechen", "invNoMonth": "Bitte Abrechnungsmonat wählen.", "invDone": "{n} Ausgabe(n) gebucht.", "invEmpty": "Keine Ausgaben mit Datum, Beschreibung und Betrag gefunden.", "invFail": "Datei konnte nicht gelesen werden (Limit: 2 MB und 3.000 Zeilen).", "invDup": "bereits gebucht", "invNext": "+{n} künftige Raten", "invCat": "Kategorie von", "pixDone": "Pix-Code kopiert.", "pixCopy": "Pix-Code kopieren", "tipsClose": "Schließen", "tipsKofi": "Ko-fi"}};
+        Object.keys(I18N_INV).forEach(function (lg) { Object.keys(I18N_INV[lg]).forEach(function (k) { I18N[lg][k] = I18N_INV[lg][k]; }); });
+
+        var I18N_SHORT = {"pt-BR": {"billTitle": "Fatura atual", "billCloses": "Fecha em {d}", "dueTitle": "A vencer em 7 dias", "dueToday": "Hoje", "dueTomorrow": "Amanhã", "dueIn": "Em {n} dias", "freqLabel": "Atalhos frequentes", "moreOpts": "Mais opções", "lessOpts": "Menos opções", "entryDeleted": "Lançamento excluído", "undoBtn": "Desfazer", "pendingShort": "Pendente", "incNewSub": "Dividendos entram sozinhos.", "incRecTitle": "Repetir todo mês", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Data", "catAutoAI": "Automática"}, "en": {"billTitle": "Current statement", "billCloses": "Closes on {d}", "dueTitle": "Due in 7 days", "dueToday": "Today", "dueTomorrow": "Tomorrow", "dueIn": "In {n} days", "freqLabel": "Frequent shortcuts", "moreOpts": "More options", "lessOpts": "Fewer options", "entryDeleted": "Entry deleted", "undoBtn": "Undo", "pendingShort": "Pending", "incNewSub": "Dividends are added automatically.", "incRecTitle": "Repeat monthly", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Date", "catAutoAI": "Automatic"}, "es": {"billTitle": "Extracto actual", "billCloses": "Cierra el {d}", "dueTitle": "Vence en 7 días", "dueToday": "Hoy", "dueTomorrow": "Mañana", "dueIn": "En {n} días", "freqLabel": "Atajos frecuentes", "moreOpts": "Más opciones", "lessOpts": "Menos opciones", "entryDeleted": "Registro eliminado", "undoBtn": "Deshacer", "pendingShort": "Pendiente", "incNewSub": "Los dividendos entran solos.", "incRecTitle": "Repetir cada mes", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Fecha", "catAutoAI": "Automática"}, "de": {"billTitle": "Aktuelle Abrechnung", "billCloses": "Abschluss am {d}", "dueTitle": "Fällig in 7 Tagen", "dueToday": "Heute", "dueTomorrow": "Morgen", "dueIn": "In {n} Tagen", "freqLabel": "Häufige Kürzel", "moreOpts": "Mehr Optionen", "lessOpts": "Weniger Optionen", "entryDeleted": "Eintrag gelöscht", "undoBtn": "Rückgängig", "pendingShort": "Offen", "incNewSub": "Dividenden kommen automatisch.", "incRecTitle": "Monatlich wiederholen", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Datum", "catAutoAI": "Automatisch"}};
 
         var I18N_EXTRA15 = {
             'pt-BR': { cardsBtn: "Cart\u00f5es de cr\u00e9dito", cardsTitle: "Cart\u00f5es de cr\u00e9dito", cardsIntro: "Cadastre s\u00f3 o nome e o dia de fechamento da fatura. O Zel\u00f4 n\u00e3o pede nem guarda n\u00famero, titular, validade, CVV ou limite.", cardNameLabel: "Nome do cart\u00e3o", cardNamePh: "Ex.: Roxinho", cardCloseLabel: "Dia de fechamento da fatura (1 a 31)", cardAddBtn: "Adicionar cart\u00e3o", cardSaveBtn: "Salvar cart\u00e3o", cardCancelEdit: "Cancelar edi\u00e7\u00e3o", cardEmpty: "Nenhum cart\u00e3o cadastrado.", cardCloses: "fecha dia {d}", cardEditAria: "Editar o cart\u00e3o {n}", cardDeleteAria: "Excluir o cart\u00e3o {n}", cardDeleteAsk: "Excluir {n}? As despesas j\u00e1 lan\u00e7adas continuam com o nome dele.", cardDeleteYes: "Excluir", cardDeleteNo: "Manter", toastCardSaved: "Cart\u00e3o salvo.", toastCardDeleted: "Cart\u00e3o exclu\u00eddo.", toastCardInvalid: "Informe o nome e um dia de fechamento de 1 a 31.", lblEntryDate: "Data do lan\u00e7amento", lblPayment: "Forma de pagamento", payCash: "\u00c0 vista", payCredit: "Cr\u00e9dito", payNoCards: "Nenhum cart\u00e3o cadastrado. Cadastre um em \"Cart\u00f5es de cr\u00e9dito\", na aba Despesas.", payNeedCard: "Escolha um cart\u00e3o para lan\u00e7ar no cr\u00e9dito.", payPreviewSame: "Entra na fatura de {m} (o cart\u00e3o fecha dia {c}).", payPreviewMoved: "A compra de {d} passou do fechamento (dia {c}): entra na fatura de {m}.", tagCredit: "Cr\u00e9dito \u2022 {c}", tagCreditRef: "Cr\u00e9dito \u2022 {c} \u2022 ref. {m}", toastPostedCredit: "Lan\u00e7ado no cr\u00e9dito: fatura de {m} ({c}).", toastPostedOther: "Lan\u00e7ado em {m}.", hintGroupEdit: "A data, a forma de pagamento e o cart\u00e3o valem para todas as parcelas.", exColDate: "Data", exColPay: "Pagamento", toastBadDate: "Informe uma data v\u00e1lida.", faqQ17: "Como lan\u00e7ar uma compra no cart\u00e3o de cr\u00e9dito?", faqA17: "Na aba Despesas, toque em \"Cart\u00f5es de cr\u00e9dito\" e cadastre o nome e o dia de fechamento da fatura (sem n\u00famero, titular ou limite). Depois, ao lan\u00e7ar uma despesa, escolha \"Cr\u00e9dito\" e o cart\u00e3o. Se a data da compra passar do fechamento, a despesa entra na fatura do m\u00eas seguinte, e o item mostra de onde ela veio (por exemplo, \"Cr\u00e9dito \u2022 Roxinho \u2022 ref. 12/2026\"). Voc\u00ea tamb\u00e9m pode alterar a data do lan\u00e7amento em despesas e receitas, inclusive depois de salvas." },
@@ -1645,14 +1649,7 @@ window.zeloTicker = function (raw, list) {
             pickerYear: parseInt(getTodayYYYYMM().split('-')[0], 10)
         };
 
-        // Textos das funções do Zelô (complementam e substituem os pacotes acima)
-        var I18N_ZELO = {
-            "pt-BR": {"invBack": "Voltar", "invWelcome": "Comece sua carteira", "invWelcomeSub": "Acompanhe seus dividendos mês a mês.", "invFirst": "Cadastrar primeiro ativo", "invHave": "Já tenho cotas", "range1M": "1M", "range3M": "3M", "range6M": "6M", "range1Y": "1 ano", "rangeALL": "Tudo", "catFilter": "Filtrar categorias", "catShowAll": "Mostrar todas", "catNone": "Nenhuma categoria selecionada.", "payDayLbl": "Dia do pagamento (opcional)", "invQty": "{q} cotas", "divHistory": "Histórico de dividendos", "divTotal": "Total no período", "invNew": "+ Novo ativo", "dividendsShort": "Dividendos", "monthTop": "Maiores de {m}", "initEdit": "Editar saldo inicial", "goalDateLbl": "Data desejada (opcional)", "goalPlan": "Para chegar até {d}, guarde {v} por mês.", "goalLate": "A data desejada já passou.", "incSearch": "Buscar receita...", "allCats": "Todas as categorias", "cmpMore": "↑ {v} a mais que em {m}", "cmpLess": "↓ {v} a menos que em {m}", "cmpSame": "Igual a {m}", "noResult": "Nada encontrado.", "invName": "Nome da despesa", "invBtn": "Importar fatura (.csv / .xlsx)", "invReview": "Revisar fatura", "invCardLabel": "Cartão", "invMonth": "Mês da fatura", "invOk": "Lançar selecionadas", "invCancel": "Cancelar", "invNoMonth": "Escolha o mês da fatura.", "invDone": "{n} despesa(s) lançada(s).", "invEmpty": "Não encontrei despesas com data, descrição e valor.", "invFail": "Não consegui ler o arquivo (limite: 2 MB e 3.000 linhas).", "invDup": "já lançada", "invNext": "+{n} parcelas futuras", "invCat": "Categoria de", "pixDone": "Código Pix copiado.", "pixCopy": "Copiar código Pix", "tipsClose": "Fechar", "tipsKofi": "Ko-fi", "billTitle": "Fatura atual", "billCloses": "Fecha em {d}", "dueTitle": "A vencer em 7 dias", "dueToday": "Hoje", "dueTomorrow": "Amanhã", "dueIn": "Em {n} dias", "freqLabel": "Atalhos frequentes", "moreOpts": "Mais opções", "lessOpts": "Menos opções", "entryDeleted": "Lançamento excluído", "undoBtn": "Desfazer", "pendingShort": "Pendente", "incNewSub": "Dividendos entram sozinhos.", "incRecTitle": "Repetir todo mês", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Data", "catAutoAI": "Automática", "recordedOn": "Despesa registrada em: "},
-            "en": {"invBack": "Back", "invWelcome": "Start your portfolio", "invWelcomeSub": "Track your dividends month by month.", "invFirst": "Add your first asset", "invHave": "I already own shares", "range1M": "1M", "range3M": "3M", "range6M": "6M", "range1Y": "1 yr", "rangeALL": "All", "catFilter": "Filter categories", "catShowAll": "Show all", "catNone": "No category selected.", "payDayLbl": "Payment day (optional)", "invQty": "{q} shares", "divHistory": "Dividend history", "divTotal": "Total in period", "invNew": "+ New asset", "dividendsShort": "Dividends", "monthTop": "Top entries of {m}", "initEdit": "Edit opening balance", "goalDateLbl": "Target date (optional)", "goalPlan": "To get there by {d}, save {v} per month.", "goalLate": "The target date has passed.", "incSearch": "Search income...", "allCats": "All categories", "cmpMore": "↑ {v} more than in {m}", "cmpLess": "↓ {v} less than in {m}", "cmpSame": "Same as {m}", "noResult": "Nothing found.", "invName": "Expense name", "invBtn": "Import statement (.csv / .xlsx)", "invReview": "Review statement", "invCardLabel": "Card", "invMonth": "Statement month", "invOk": "Add selected", "invCancel": "Cancel", "invNoMonth": "Choose the statement month.", "invDone": "{n} expense(s) added.", "invEmpty": "No expenses with date, description and amount found.", "invFail": "Could not read the file (limit: 2 MB and 3,000 rows).", "invDup": "already added", "invNext": "+{n} future installments", "invCat": "Category of", "pixDone": "Pix code copied.", "pixCopy": "Copy Pix code", "tipsClose": "Close", "tipsKofi": "Ko-fi", "billTitle": "Current statement", "billCloses": "Closes on {d}", "dueTitle": "Due in 7 days", "dueToday": "Today", "dueTomorrow": "Tomorrow", "dueIn": "In {n} days", "freqLabel": "Frequent shortcuts", "moreOpts": "More options", "lessOpts": "Fewer options", "entryDeleted": "Entry deleted", "undoBtn": "Undo", "pendingShort": "Pending", "incNewSub": "Dividends are added automatically.", "incRecTitle": "Repeat monthly", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Date", "catAutoAI": "Automatic", "recordedOn": "Expense recorded on: "},
-            "es": {"invBack": "Volver", "invWelcome": "Empieza tu cartera", "invWelcomeSub": "Sigue tus dividendos mes a mes.", "invFirst": "Registrar primer activo", "invHave": "Ya tengo cuotas", "range1M": "1M", "range3M": "3M", "range6M": "6M", "range1Y": "1 año", "rangeALL": "Todo", "catFilter": "Filtrar categorías", "catShowAll": "Mostrar todas", "catNone": "Ninguna categoría seleccionada.", "payDayLbl": "Día de pago (opcional)", "invQty": "{q} cuotas", "divHistory": "Historial de dividendos", "divTotal": "Total del período", "invNew": "+ Nuevo activo", "dividendsShort": "Dividendos", "monthTop": "Mayores de {m}", "initEdit": "Editar saldo inicial", "goalDateLbl": "Fecha deseada (opcional)", "goalPlan": "Para llegar en {d}, ahorra {v} al mes.", "goalLate": "La fecha deseada ya pasó.", "incSearch": "Buscar ingreso...", "allCats": "Todas las categorías", "cmpMore": "↑ {v} más que en {m}", "cmpLess": "↓ {v} menos que en {m}", "cmpSame": "Igual que {m}", "noResult": "Nada encontrado.", "invName": "Nombre del gasto", "invBtn": "Importar extracto (.csv / .xlsx)", "invReview": "Revisar extracto", "invCardLabel": "Tarjeta", "invMonth": "Mes del extracto", "invOk": "Añadir seleccionadas", "invCancel": "Cancelar", "invNoMonth": "Elige el mes del extracto.", "invDone": "{n} gasto(s) añadido(s).", "invEmpty": "No encontré gastos con fecha, descripción y valor.", "invFail": "No pude leer el archivo (límite: 2 MB y 3.000 filas).", "invDup": "ya registrado", "invNext": "+{n} cuotas futuras", "invCat": "Categoría de", "pixDone": "Código Pix copiado.", "pixCopy": "Copiar código Pix", "tipsClose": "Cerrar", "tipsKofi": "Ko-fi", "billTitle": "Extracto actual", "billCloses": "Cierra el {d}", "dueTitle": "Vence en 7 días", "dueToday": "Hoy", "dueTomorrow": "Mañana", "dueIn": "En {n} días", "freqLabel": "Atajos frecuentes", "moreOpts": "Más opciones", "lessOpts": "Menos opciones", "entryDeleted": "Registro eliminado", "undoBtn": "Deshacer", "pendingShort": "Pendiente", "incNewSub": "Los dividendos entran solos.", "incRecTitle": "Repetir cada mes", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Fecha", "catAutoAI": "Automática", "recordedOn": "Gasto registrado el: "},
-            "de": {"invBack": "Zurück", "invWelcome": "Starte dein Depot", "invWelcomeSub": "Verfolge deine Dividenden Monat für Monat.", "invFirst": "Erste Anlage erfassen", "invHave": "Ich habe schon Anteile", "range1M": "1M", "range3M": "3M", "range6M": "6M", "range1Y": "1 J.", "rangeALL": "Alle", "catFilter": "Kategorien filtern", "catShowAll": "Alle anzeigen", "catNone": "Keine Kategorie ausgewählt.", "payDayLbl": "Zahltag (optional)", "invQty": "{q} Anteile", "divHistory": "Dividendenverlauf", "divTotal": "Summe im Zeitraum", "invNew": "+ Neue Anlage", "dividendsShort": "Dividenden", "monthTop": "Größte Posten {m}", "initEdit": "Anfangssaldo ändern", "goalDateLbl": "Zieldatum (optional)", "goalPlan": "Um es bis {d} zu schaffen, spare {v} pro Monat.", "goalLate": "Das Zieldatum ist vorbei.", "incSearch": "Einnahme suchen...", "allCats": "Alle Kategorien", "cmpMore": "↑ {v} mehr als in {m}", "cmpLess": "↓ {v} weniger als in {m}", "cmpSame": "Wie in {m}", "noResult": "Nichts gefunden.", "invName": "Name der Ausgabe", "invBtn": "Abrechnung importieren (.csv / .xlsx)", "invReview": "Abrechnung prüfen", "invCardLabel": "Karte", "invMonth": "Abrechnungsmonat", "invOk": "Ausgewählte buchen", "invCancel": "Abbrechen", "invNoMonth": "Bitte Abrechnungsmonat wählen.", "invDone": "{n} Ausgabe(n) gebucht.", "invEmpty": "Keine Ausgaben mit Datum, Beschreibung und Betrag gefunden.", "invFail": "Datei konnte nicht gelesen werden (Limit: 2 MB und 3.000 Zeilen).", "invDup": "bereits gebucht", "invNext": "+{n} künftige Raten", "invCat": "Kategorie von", "pixDone": "Pix-Code kopiert.", "pixCopy": "Pix-Code kopieren", "tipsClose": "Schließen", "tipsKofi": "Ko-fi", "billTitle": "Aktuelle Abrechnung", "billCloses": "Abschluss am {d}", "dueTitle": "Fällig in 7 Tagen", "dueToday": "Heute", "dueTomorrow": "Morgen", "dueIn": "In {n} Tagen", "freqLabel": "Häufige Kürzel", "moreOpts": "Mehr Optionen", "lessOpts": "Weniger Optionen", "entryDeleted": "Eintrag gelöscht", "undoBtn": "Rückgängig", "pendingShort": "Offen", "incNewSub": "Dividenden kommen automatisch.", "incRecTitle": "Monatlich wiederholen", "incRecSub": "", "expRecSub": "", "lblEntryDate": "Datum", "catAutoAI": "Automatisch", "recordedOn": "Ausgabe erfasst am: "}
-        };
-        Object.keys(I18N_ZELO).forEach(function (lg) { Object.assign(I18N[lg], I18N_ZELO[lg]); });
+        Object.keys(I18N_SHORT).forEach(function (lg) { Object.keys(I18N_SHORT[lg]).forEach(function (k) { I18N[lg][k] = I18N_SHORT[lg][k]; }); });
 
         function t(key, vars) {
             var lang = SUPPORTED_LANGS.indexOf(uiFlags.language) > -1 ? uiFlags.language : DEFAULT_LANG;
@@ -1751,15 +1748,10 @@ window.zeloTicker = function (raw, list) {
             if (item.date && item.date.slice(0, 7) !== base) return t('tagCreditRef', { c: name, m: formatMonthMMYYYY(item.date.slice(0, 7)) });
             return t('tagCredit', { c: name });
         }
-        // compact: lista de despesas (nome do cartão sem "ref." e sem a data, que fica no ícone "i")
-        function entryChipsHtml(item, compact) {
+        function entryChipsHtml(item) {
             var out = '';
-            if (item.payment === 'credit') {
-                var card = item.cardId ? cardById(item.cardId) : null;
-                var tag = compact ? t('tagCredit', { c: (card ? card.name : item.cardName) || t('payCredit') }) : creditTagText(item);
-                out += '<span class="badge badge-indigo">' + escapeHtml(tag) + '</span>';
-            }
-            if (item.date && !compact) out += '<span class="badge badge-slate">' + escapeHtml(fmtEntryDate(item.date, false)) + '</span>';
+            if (item.payment === 'credit') out += '<span class="badge badge-indigo">' + escapeHtml(creditTagText(item)) + '</span>';
+            if (item.date) out += '<span class="badge badge-slate">' + escapeHtml(fmtEntryDate(item.date, false)) + '</span>';
             return out;
         }
 
@@ -1902,7 +1894,6 @@ window.zeloTicker = function (raw, list) {
                 month: month,
                 recurring: Boolean(raw.recurring),
                 installmentGroupId: raw.installmentGroupId ? sanitizePlainText(raw.installmentGroupId, 60) : null,
-                importRef: raw.importRef ? sanitizePlainText(raw.importRef, 60) : null,
                 installmentIndex: raw.installmentIndex ? Math.max(1, parseInt(raw.installmentIndex, 10) || 1) : null,
                 totalInstallments: raw.totalInstallments ? Math.max(1, parseInt(raw.totalInstallments, 10) || 1) : null,
                 date: isISODateStr(raw.date) ? raw.date : null,
@@ -1955,14 +1946,6 @@ window.zeloTicker = function (raw, list) {
                 purchasedQuantity: Number(boughtQty.toFixed(4)),
                 dividendPerShare: Number(divPerShare.toFixed(4)),
                 startMonth: startMonth,
-                payDay: parsePayDay(raw.payDay),
-                overrides: (function (o) {
-                    var out = {};
-                    Object.keys(o && typeof o === 'object' ? o : {}).forEach(function (k) {
-                        if (isValidYYYYMM(k) && typeof o[k] === 'boolean') out[k] = o[k];
-                    });
-                    return out;
-                })(raw.overrides),
                 lots: lots
             };
         }
@@ -1980,7 +1963,7 @@ window.zeloTicker = function (raw, list) {
             if (!hasKnownSchema) return false;
 
             appState.currentMonth = isValidYYYYMM(parsed.currentMonth) ? parsed.currentMonth : getTodayYYYYMM();
-            appState.activeTab = 'overview'; // o app sempre abre na Geral
+            appState.activeTab = TAB_ORDER.indexOf(parsed.activeTab) > -1 ? parsed.activeTab : 'overview';
             appState.historyRange = ['1M', '3M', '6M', '1Y', 'ALL'].indexOf(parsed.historyRange) > -1 ? parsed.historyRange : '6M';
             appState.initialBalance = safeNum(parsed.initialBalance, 0, -1e11, 1e11);
             appState.initialBalanceMonth = isValidYYYYMM(parsed.initialBalanceMonth) ? parsed.initialBalanceMonth : null;
@@ -2233,9 +2216,9 @@ window.zeloTicker = function (raw, list) {
 
             var incCatSel = document.getElementById('incomeCategorySelect');
             if (incCatSel) {
-                var curIncCat = incCatSel.value || 'auto';
+                var curIncCat = incCatSel.value || 'Sal\u00e1rio';
                 var incKeys = ['Sal\u00e1rio', 'Freelance', 'Extra', 'Outros'];
-                var incHtml = '<option value="auto">' + escapeHtml(t('catAutoAI')) + '</option>';
+                var incHtml = '';
                 for (var ic = 0; ic < incKeys.length; ic++) {
                     incHtml += '<option value="' + incKeys[ic] + '">' + escapeHtml(translateCategory(incKeys[ic])) + '</option>';
                 }
@@ -2323,15 +2306,10 @@ window.zeloTicker = function (raw, list) {
             return Math.max(0, Number((getTotalQuotas(inv) - later).toFixed(4)));
         }
 
-        function parsePayDay(v) { var d = parseInt(v, 10); return d >= 1 && d <= 31 ? d : null; }
-        function isDividendCounted(inv, ym) { return isTxCounted({ recurring: true, dueDay: inv.payDay, overrides: inv.overrides }, ym); }
-
-        // com mês: só o que já conta naquele mês; sem mês: o valor mensal esperado
         function getMonthlyDividendsTotal(ym) {
             var total = 0;
             for (var i = 0; i < appState.investments.length; i++) {
                 var inv = appState.investments[i];
-                if (ym && !isDividendCounted(inv, ym)) continue;
                 var q = ym ? quotasInMonth(inv, ym) : getTotalQuotas(inv);
                 total += q * safeNum(inv.dividendPerShare, 0, 0);
             }
@@ -2343,7 +2321,6 @@ window.zeloTicker = function (raw, list) {
             var parts = [];
             for (var i = 0; i < appState.investments.length; i++) {
                 var inv = appState.investments[i];
-                if (ym && !isDividendCounted(inv, ym)) continue;
                 var q = ym ? quotasInMonth(inv, ym) : getTotalQuotas(inv);
                 if (q > 0) {
                     parts.push(inv.name + ' (' + formatQty(q) + ')');
@@ -2660,69 +2637,7 @@ window.zeloTicker = function (raw, list) {
             }
         }
 
-        /* ===== Investir: cadastro recolhido e histórico de dividendos ===== */
-        var invFormOpen = false, invStart = '', divRange = '6M';
-        function renderInvestExtras() {
-            var has = appState.investments.length > 0, card = document.getElementById('invAddCard'), btn = document.getElementById('invNewBtn');
-            document.body.classList.toggle('has-inv', has);
-            btn.hidden = !has;
-            card.hidden = has && !invFormOpen;
-            // sem ativos: boas-vindas até a pessoa escolher por onde começar
-            if (has) invStart = '';
-            document.getElementById('panel-invest').setAttribute('data-start', has ? '' : invStart || 'welcome');
-            btn.setAttribute('aria-expanded', String(!card.hidden));
-            var ranges = { '1M': 1, '3M': 3, '6M': 6, '1Y': 12, 'ALL': 24 }, count = ranges[divRange], months = [];
-            for (var k = count - 1; k >= 0; k--) {
-                var ym = addMonths(appState.currentMonth, -k);
-                months.push({ ym: ym, v: getMonthlyDividendsTotal(ym) });
-            }
-            var box = document.getElementById('divHistoryCard');
-            // o cartão aparece se houver dividendos em qualquer período (até 24 meses)
-            var any = false;
-            for (var j = 0; j < 24 && !any; j++) any = getMonthlyDividendsTotal(addMonths(appState.currentMonth, -j)) > 0;
-            box.hidden = !any;
-            if (!any) return;
-            var max = Math.max.apply(null, months.map(function (m) { return m.v; })) || 1;
-            var total = months.reduce(function (sum, m) { return sum + m.v; }, 0), many = count > 6, step = Math.ceil(count / 6);
-            var pills = Object.keys(ranges).map(function (r) {
-                return '<button type="button" class="range-pill' + (r === divRange ? ' is-active' : '') + '" data-div-range="' + r + '" aria-pressed="' + (r === divRange) + '">' + escapeHtml(t('range' + r)) + '</button>';
-            }).join('');
-            box.innerHTML = '<h2 class="card-title">' + escapeHtml(t('divHistory')) + '</h2>' +
-                '<div class="range-pills div-pills">' + pills + '</div>' +
-                '<div class="div-total"><span>' + escapeHtml(t('divTotal')) + '</span><b>' + formatBRL(total) + '</b></div>' +
-                '<div class="div-bars' + (many ? ' is-dense' : '') + '" style="grid-template-columns:repeat(' + count + ', minmax(0, 1fr))">' + months.map(function (m, i) {
-                    var label = (count - 1 - i) % step ? '' : m.ym.slice(5) + '/' + m.ym.slice(2, 4);
-                    return '<div title="' + escapeHtml(formatMonthMMYYYY(m.ym) + ': ' + formatBRL(m.v)) + '"><span>' + (!many && m.v ? formatBRL(m.v).replace('R$', '').trim() : '') + '</span><i style="height:' + Math.round(m.v / max * 64) + 'px"></i><small>' + label + '</small></div>';
-                }).join('') + '</div>';
-        }
-        document.addEventListener('click', function (ev) {
-            var pill = ev.target.closest('[data-div-range]');
-            if (!pill) return;
-            divRange = pill.getAttribute('data-div-range');
-            renderInvestExtras();
-        });
-        document.addEventListener('click', function (ev) {
-            var start = ev.target.closest('[data-inv-start]');
-            if (!start) return;
-            invStart = start.getAttribute('data-inv-start');
-            renderInvestExtras();
-            if (invStart === 'add') document.getElementById('invTickerInput').focus();
-            else if (invStart === 'init') {
-                var toggle = document.getElementById('initPortfolioToggle');
-                if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
-                document.getElementById('initPortfolioCard').scrollIntoView({ block: 'start' });
-                toggle.focus({ preventScroll: true });
-            }
-        });
-        document.addEventListener('click', function (ev) {
-            if (!ev.target.closest('#invNewBtn')) return;
-            invFormOpen = !invFormOpen;
-            renderInvestExtras();
-            if (invFormOpen) document.getElementById('invTickerInput').focus();
-        });
-
         function renderInvestTab() {
-            renderInvestExtras();
             var monthlyTotal = getMonthlyDividendsTotal();
             var totalQuotas = 0;
             var totalInit = 0;
@@ -2757,20 +2672,17 @@ window.zeloTicker = function (raw, list) {
                 var item = appState.investments[k];
                 var qTot = getTotalQuotas(item);
                 var monthlyGain = qTot * safeNum(item.dividendPerShare, 0);
-                var tags = (item.initialQuantity > 0 ? '<span class="badge badge-indigo">' + escapeHtml(t('invInitTagFmt', { q: formatQty(item.initialQuantity) })) + '</span>' : '') +
-                    (item.purchasedQuantity > 0 ? '<span class="badge badge-teal">' + escapeHtml(t('invBoughtTagFmt', { q: formatQty(item.purchasedQuantity) })) + '</span>' : '');
-                html += '<div class="list-item-card row-compact">' +
-                    '<button type="button" class="item-summary" data-item="' + escapeHtml(item.id) + '" aria-expanded="' + Boolean(openItems[item.id]) + '">' +
-                        '<span class="item-ico inv-ico" aria-hidden="true">' + escapeHtml(item.name.charAt(0)) + '</span>' +
-                        '<span class="item-text"><strong>' + escapeHtml(item.name) + '</strong><small>' + escapeHtml(t('invQty', { q: formatQty(qTot) }) + (item.payDay ? ' · ' + t('badgeDay', { d: item.payDay }) : '') +
-                            (isDividendCounted(item, appState.currentMonth) ? '' : ' · ' + t('pendingShort'))) + '</small></span>' +
-                        '<b style="color:var(--pos-text);">+ ' + formatBRL(monthlyGain) + '</b></button>' +
+                html += '<div class="list-item-card">' +
                     '<div class="item-meta">' +
+                        '<div class="item-title">' + escapeHtml(item.name) + '</div>' +
                         '<div class="item-sub">' + escapeHtml(t('invQuotaLineFmt', { tot: formatQty(qTot), val: formatBRL(item.dividendPerShare) })) + '</div>' +
-                        (tags ? '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">' + tags + '</div>' : '') +
+                        '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">' +
+                            '<span class="badge badge-indigo">' + escapeHtml(t('invInitTagFmt', { q: formatQty(item.initialQuantity) })) + '</span>' +
+                            '<span class="badge badge-teal">' + escapeHtml(t('invBoughtTagFmt', { q: formatQty(item.purchasedQuantity) })) + '</span>' +
+                        '</div>' +
                     '</div>' +
                     '<div class="item-right">' +
-                        countedToggleHtml({ id: item.id, counted: isDividendCounted(item, appState.currentMonth) }).replace('data-action="toggle-counted"', 'data-action="toggle-inv-counted"') +
+                        '<span class="item-value" style="color:var(--pos-text);">+' + formatBRL(monthlyGain) + '</span>' +
                         '<button type="button" class="mini-action-btn" data-action="edit-inv" data-id="' + escapeHtml(item.id) + '" title="' + escapeHtml(t('ttEdit')) + '">' + SVG_ICONS.edit + '</button>' +
                         '<button type="button" class="mini-action-btn" data-action="del-inv" data-id="' + escapeHtml(item.id) + '" title="' + escapeHtml(t('ttDelete')) + '">' + SVG_ICONS.close + '</button>' +
                     '</div>' +
@@ -2870,33 +2782,15 @@ window.zeloTicker = function (raw, list) {
             var sign = list.filter(function (r) { return r.amount < 0; }).length > list.length / 2 ? -1 : 1;
             return list.map(function (r) { r.amount = Math.round(r.amount * sign * 100) / 100; return r; }).filter(function (r) { return r.amount > 0; });
         }
-        // nomes como aparecem na fatura -> nome comum (a ordem importa)
-        var MERCHANTS = [
-            [/uber\s*\*?\s*eats/, 'Uber Eats'], [/uber/, 'Uber'], [/^99\s?\*|\b99\s?(app|pop|taxi|tecnologia|ride)/, '99'],
-            [/i\s?food|^ifd\s?\*/, 'iFood'], [/rappi/, 'Rappi'], [/z[eé]\s?delivery/, 'Zé Delivery'],
-            [/netflix/, 'Netflix'], [/spotify/, 'Spotify'], [/youtube/, 'YouTube'], [/google\s*\*?\s*one/, 'Google One'],
-            [/disney/, 'Disney+'], [/hbo\s?max|hbomax/, 'Max'], [/amazon\s*prime|prime\s*video|amazonprime/, 'Amazon Prime'], [/amazon|amzn/, 'Amazon'],
-            [/mercado\s?livre|meli\s?\*/, 'Mercado Livre'], [/shopee/, 'Shopee'], [/ali\s?express/, 'AliExpress'], [/shein/, 'Shein'],
-            [/apple\.com|apple\s*\*/, 'Apple'], [/steam(games|\s*purchase|\b)/, 'Steam'], [/playstation/, 'PlayStation'], [/xbox/, 'Xbox'], [/airbnb/, 'Airbnb']
-        ];
-        function cleanMerchant(raw) {
-            var low = String(raw).toLowerCase().trim();
-            for (var i = 0; i < MERCHANTS.length; i++) if (MERCHANTS[i][0].test(low)) return MERCHANTS[i][1];
-            var name = String(raw).replace(/^\s*(dl|pg|pag|mp|ec|ifd|sumup|stone|pagseguro|mercadopago|picpay)\s*\*\s*/i, '').replace(/\s{2,}/g, ' ').trim() || String(raw);
-            if (name === name.toUpperCase()) name = name.toLowerCase().replace(/(^|\s)\S/g, function (l) { return l.toUpperCase(); });
-            return name;
-        }
         function invParcel(name) {
             var m = name.match(/[\s\-–]*\(?(?:parcela\s*)?\b(\d{1,3})\s*(?:\/|de)\s*(\d{1,3})\)?\s*$/i), k = m ? +m[1] : 0, n = m ? +m[2] : 0;
             if (!m || k < 1 || k > n || n < 2 || n > 120 || !m.index) return { name: name, k: 0, n: 0 };
             return { name: name.slice(0, m.index).trim(), k: k, n: n };
         }
         function invExists(r, pc, month) {
-            var ref = normDesc(pc.name), clean = normDesc(cleanMerchant(pc.name));
             return appState.transactions.some(function (x) {
-                var d = normDesc(x.description), same = x.importRef === ref || d === ref || d === clean;
-                if (pc.n) return same && x.totalInstallments === pc.n && x.installmentIndex === pc.k && x.month === month && Math.abs(x.amount - r.amount) < 0.06;
-                return same && x.date === r.date && x.amount === r.amount;
+                if (pc.n) return x.totalInstallments === pc.n && x.installmentIndex === pc.k && x.month === month && Math.abs(x.amount - r.amount) < 0.06 && normDesc(x.description) === normDesc(pc.name);
+                return x.date === r.date && x.amount === r.amount && x.description === r.name;
             });
         }
         function showInvoiceReview() {
@@ -2905,24 +2799,14 @@ window.zeloTicker = function (raw, list) {
             var el = document.createElement('div'); el.id = 'invoiceModal'; el.className = 'modal-backdrop';
             el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'invTitle');
             var cards = (appState.cards || []).map(function (c) { return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</option>'; }).join('');
-            el.innerHTML = '<div class="modal-card inv-sheet"><h3 id="invTitle">' + escapeHtml(t('invReview')) + '</h3>' +
-                '<div class="inv-head"><label class="field-label">' + escapeHtml(t('invCardLabel')) + '<select id="invCard" class="input-control">' + cards + '<option value="">' + escapeHtml(t('payCredit')) + '</option></select></label>' +
-                '<label class="field-label">' + escapeHtml(t('invMonth')) + '<input type="month" id="invMonth" class="input-control" value="' + escapeHtml(appState.currentMonth) + '"></label></div>' +
+            el.innerHTML = '<div class="modal-card stack-gap"><h3 id="invTitle">' + escapeHtml(t('invReview')) + '</h3>' +
+                '<label class="field-label">' + escapeHtml(t('invCardLabel')) + '<select id="invCard" class="input-control">' + cards + '<option value="">' + escapeHtml(t('payCredit')) + '</option></select></label>' +
+                '<label class="field-label">' + escapeHtml(t('invMonth')) + '<input type="month" id="invMonth" class="input-control" value="' + escapeHtml(appState.currentMonth) + '"></label>' +
                 '<div class="inv-list">' + invRows.map(function (r, i) {
-                    var pc = invParcel(r.name), name = cleanMerchant(pc.name), dup = invExists(r, pc, appState.currentMonth), cat = detectCategory(name);
+                    var pc = invParcel(r.name), dup = invExists(r, pc, appState.currentMonth), cat = detectCategory(pc.name);
                     var opts = Object.keys(CATEGORIES).map(function (c) { return '<option value="' + escapeHtml(c) + '"' + (c === cat ? ' selected' : '') + '>' + escapeHtml(translateCategory(c)) + '</option>'; }).join('');
-                    return '<div class="inv-row"><input type="checkbox" value="' + i + '" aria-label="' + escapeHtml(name) + '"' + (dup ? '' : ' checked') + '>' +
-                        '<input type="text" class="input-control inv-name" maxlength="60" data-i="' + i + '" value="' + escapeHtml(name) + '" aria-label="' + escapeHtml(t('invName')) + '">' +
-                        '<small>' + escapeHtml(r.name) + ' · ' + fmtEntryDate(r.date, true) + (dup ? ' · ' + t('invDup') : '') + (pc.n ? ' · ' + t('invNext', { n: pc.n - pc.k }) : '') + '</small>' +
-                        '<select class="input-control" data-i="' + i + '" data-auto="' + escapeHtml(cat) + '" aria-label="' + escapeHtml(t('invCat') + ' ' + name) + '">' + opts + '</select><b>' + formatBRL(r.amount) + '</b></div>';
-                }).join('') + '</div><div class="inv-foot"><button type="button" id="invNo" class="btn btn-secondary">' + escapeHtml(t('invCancel')) + '</button><button type="button" id="invOk" class="btn btn-primary">' + escapeHtml(t('invOk')) + '</button></div></div>';
-            // o nome editado sugere a categoria, enquanto a pessoa não escolher outra
-            el.addEventListener('change', function (ev) {
-                if (!ev.target.classList.contains('inv-name')) return;
-                var sel = el.querySelector('select[data-i="' + ev.target.getAttribute('data-i') + '"]');
-                if (sel.value !== sel.getAttribute('data-auto')) return;
-                var cat = detectCategory(ev.target.value); sel.value = cat; sel.setAttribute('data-auto', cat);
-            });
+                    return '<div class="inv-row"><input type="checkbox" id="inv' + i + '" value="' + i + '"' + (dup ? '' : ' checked') + '><label for="inv' + i + '">' + escapeHtml(r.name) + '<small>' + fmtEntryDate(r.date, true) + (dup ? ' · ' + t('invDup') : '') + (pc.n ? ' · ' + t('invNext', { n: pc.n - pc.k }) : '') + '</small></label><b>' + formatBRL(r.amount) + '</b><select class="input-control" data-i="' + i + '" data-auto="' + escapeHtml(cat) + '" aria-label="' + escapeHtml(t('invCat') + ' ' + r.name) + '">' + opts + '</select></div>';
+                }).join('') + '</div><button type="button" id="invOk" class="btn btn-primary">' + escapeHtml(t('invOk')) + '</button><button type="button" id="invNo" class="btn btn-secondary">' + escapeHtml(t('invCancel')) + '</button></div>';
             document.body.appendChild(el);
             el.style.display = 'flex'; el.classList.add('is-open');
             var close = function () { el.remove(); if (opener && opener.focus) opener.focus(); };
@@ -2938,15 +2822,14 @@ window.zeloTicker = function (raw, list) {
             el.querySelector('#invOk').onclick = function () {
                 var month = el.querySelector('#invMonth').value, card = cardById(el.querySelector('#invCard').value), count = 0;
                 if (!month) { showToast(t('invNoMonth')); return; }
-                el.querySelectorAll('.inv-row input[type="checkbox"]:checked').forEach(function (box) {
+                el.querySelectorAll('input:checked').forEach(function (box) {
                     var r = invRows[+box.value], pc = invParcel(r.name), sel = el.querySelector('select[data-i="' + box.value + '"]');
-                    var name = sanitizePlainText(el.querySelector('.inv-name[data-i="' + box.value + '"]').value, 60).trim() || cleanMerchant(pc.name);
-                    if (sel.value !== sel.getAttribute('data-auto')) learnCategory(name, sel.value);
+                    if (sel.value !== sel.getAttribute('data-auto')) learnCategory(pc.name, sel.value);
                     var grp = pc.n ? uid('grp') : null;
                     for (var p = pc.k; p <= pc.n; p++) {
                         var when = addMonths(month, p - pc.k);
                         if (pc.n && invExists(r, { name: pc.name, k: p, n: pc.n }, when)) continue;
-                        var tx = sanitizeTransaction({ id: uid('tx'), type: 'expense', description: name, importRef: normDesc(pc.name), amount: r.amount, category: sel.value, month: when, date: r.date, payment: 'credit', cardId: card ? card.id : null, cardName: card ? card.name : '', recurring: false, installmentGroupId: grp, installmentIndex: pc.n ? p : null, totalInstallments: pc.n || null });
+                        var tx = sanitizeTransaction({ id: uid('tx'), type: 'expense', description: pc.name, amount: r.amount, category: sel.value, month: when, date: r.date, payment: 'credit', cardId: card ? card.id : null, cardName: card ? card.name : '', recurring: false, installmentGroupId: grp, installmentIndex: pc.n ? p : null, totalInstallments: pc.n || null });
                         if (tx) { appState.transactions.push(tx); count++; }
                     }
                 });
@@ -2986,25 +2869,16 @@ window.zeloTicker = function (raw, list) {
         /* ===== Lista compacta, "Mais opções" e "Desfazer" ===== */
         var CAT_ICONS = {"Alimentação": "<path d=\"M6 7h14l-2 9H8L6 3H3\"/><circle cx=\"9\" cy=\"20\" r=\"1\"/><circle cx=\"17\" cy=\"20\" r=\"1\"/>", "Transporte": "<path d=\"M4 17v-6l2-5h12l2 5v6H4zM4 11h16M7 17v3M17 17v3\"/>", "Moradia": "<path d=\"M3 11l9-8 9 8M5 10v11h14V10\"/>", "Saúde": "<path d=\"M12 5v14M5 12h14\"/>", "Lazer": "<path d=\"M7 4l13 8-13 8z\"/>", "Educação": "<path d=\"M2 8l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6\"/>", "Compras": "<path d=\"M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2\"/>", "Investimentos": "<path d=\"M3 17l6-6 4 4 8-9M15 6h6v6\"/>", "Outros": "<circle cx=\"5\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"19\" cy=\"12\" r=\"1.5\"/>"};
         var openItems = {};
-        var INCOME_ICONS = {
-            'Salário': '<path d="M3 7h18v12H3zM8 7V4h8v3M3 12h18"/>',
-            'Freelance': '<path d="M4 5h16v11H4zM2 20h20"/>',
-            'Extra': '<path d="M12 4v16M4 12h16"/>',
-            'Outros': '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
-        };
         function compactRow(item, dim) {
-            var isInc = item.type === 'income';
-            var meta = isInc ? { color: '#059669' } : CATEGORIES[item.category] || CATEGORIES['Outros'], info = [translateCategory(item.category)];
-            var icon = isInc ? INCOME_ICONS[item.category] || INCOME_ICONS['Outros'] : CAT_ICONS[item.category] || CAT_ICONS['Outros'];
-            if (isInc && item.recurring) info.push(t('recurringBadge'));
+            var meta = CATEGORIES[item.category] || CATEGORIES['Outros'], info = [translateCategory(item.category)];
             var card = item.cardId ? cardById(item.cardId) : null;
             if (item.payment === 'credit') info.push((card ? card.name : item.cardName) || t('payCredit'));
             if (item.activeInstallment) info.push(item.activeInstallment);
             if (dim) info.push(t('pendingShort'));
             return '<button type="button" class="item-summary" data-item="' + escapeHtml(item.id) + '" aria-expanded="' + Boolean(openItems[item.id]) + '">' +
-                '<span class="item-ico" style="background:' + meta.color + '26; color:' + meta.color + ';"><svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg></span>' +
+                '<span class="item-ico" style="background:' + meta.bg + '; color:' + meta.fg + ';"><svg viewBox="0 0 24 24" aria-hidden="true">' + (CAT_ICONS[item.category] || CAT_ICONS['Outros']) + '</svg></span>' +
                 '<span class="item-text"><strong>' + escapeHtml(item.description) + '</strong><small>' + escapeHtml(info.join(' · ')) + '</small></span>' +
-                (isInc ? '<b style="color:var(--pos-text);">+ ' : '<b>\u2212 ') + formatBRL(item.amount) + '</b></button>';
+                '<b>\u2212 ' + formatBRL(item.amount) + '</b></button>';
         }
         function showUndo(removed) {
             var old = document.getElementById('undoBar'); if (old) old.remove();
@@ -3025,9 +2899,8 @@ window.zeloTicker = function (raw, list) {
                 openItems[id] = !openItems[id];
                 row.setAttribute('aria-expanded', String(openItems[id]));
             }
-            var more = ev.target.closest('#quickMoreBtn, #incomeMoreBtn');
-            if (more) {
-                var open = more.closest('.card').classList.toggle('show-more');
+            if (ev.target.closest('#quickMoreBtn')) {
+                var open = document.getElementById('quickCard').classList.toggle('show-more'), more = document.getElementById('quickMoreBtn');
                 more.setAttribute('aria-expanded', String(open));
                 more.setAttribute('data-i18n', open ? 'lessOpts' : 'moreOpts');
                 more.textContent = t(open ? 'lessOpts' : 'moreOpts');
@@ -3042,18 +2915,25 @@ window.zeloTicker = function (raw, list) {
             } else if (item.recurring) {
                 extraBadge = '<span class="badge badge-teal">' + SVG_ICONS.repeat + ' ' + escapeHtml(t('recurringBadge')) + '</span>';
             }
-            var chips = entryChipsHtml(item, true), refInfo = '';
+            var chips = entryChipsHtml(item), refInfo = '';
+            var refTag = creditTagText(item);
+            var card = item.cardId ? cardById(item.cardId) : null;
+            var plainTag = t('tagCredit', { c: (card ? card.name : item.cardName) || t('payCredit') });
+            if (refTag && refTag !== plainTag) chips = chips.replace(escapeHtml(refTag), escapeHtml(plainTag));
             if (item.date) {
+                // a data sai das etiquetas e fica só no ícone de informação
+                chips = chips.replace('<span class="badge badge-slate">' + escapeHtml(fmtEntryDate(item.date, false)) + '</span>', '');
                 refInfo = '<details class="ref-info"><summary aria-label="Info">i</summary><div>' +
-                    escapeHtml(t('recordedOn') + fmtEntryDate(item.date, true)) + '</div></details>';
+                    escapeHtml(({ en: 'Expense recorded on: ', es: 'Gasto registrado el: ', de: 'Ausgabe erfasst am: ' })[uiFlags.language] || 'Despesa registrada em: ') +
+                    escapeHtml(fmtEntryDate(item.date, true)) + '</div></details>';
             }
-            return '<div class="list-item-card row-compact"' + (dim ? ' style="opacity:0.72; border-style:dashed;"' : '') + '>' +
+            return '<div class="list-item-card"' + (dim ? ' style="opacity:0.72; border-style:dashed;"' : '') + '>' +
                 compactRow(item, dim) +
                 refInfo +
                 '<div class="item-meta">' +
                     '<div class="item-title">' + escapeHtml(item.description) + '</div>' +
                     '<div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:4px;">' +
-                        '<span class="badge cat-badge" style="--cb:' + catMeta.bg + '; --cf:' + catMeta.fg + '; --cc:' + catMeta.color + ';">' +
+                        '<span class="badge" style="background:' + catMeta.bg + '; color:' + catMeta.fg + ';">' +
                             '<span class="cat-dot" style="background:' + catMeta.color + ';"></span>' +
                             escapeHtml(translateCategory(item.category)) +
                         '</span>' +
@@ -3105,24 +2985,32 @@ window.zeloTicker = function (raw, list) {
             var total = 0;
             slices.forEach(function (sl) { total += sl.value; });
             if (!slices.length || total <= 0) return '';
-            // anel fino com pontas arredondadas e um respiro entre as fatias
-            var cx = 80, cy = 80, rad = 66, wid = 12, len = 2 * Math.PI * rad, gap = slices.length > 1 ? wid + 5 : 0, offset = 0, paths = '';
-            for (var i = 0; i < slices.length; i++) {
-                var sl = slices[i], frac = sl.value / total, seg = len * frac;
-                var dash = slices.length > 1 ? Math.max(0.1, seg - gap) : len;
-                paths += '<circle class="donut-slice" data-label="' + escapeHtml(sl.label) + '" data-pct="' + Math.round(frac * 100) + '%" cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="none" stroke="' + sl.color + '"' +
-                    ' style="cursor:pointer; transition:opacity 0.15s; stroke-width:' + wid + 'px; stroke-linecap:' + (slices.length > 1 ? 'round' : 'butt') + '; stroke-dasharray:' + dash.toFixed(2) + ' ' + (len - dash + 0.01).toFixed(2) + '; stroke-dashoffset:' + (-(offset + gap / 2)).toFixed(2) + ';"' +
-                    ' transform="rotate(-90 ' + cx + ' ' + cy + ')"><title>' + escapeHtml(sl.label + ' - ' + Math.round(frac * 100) + '%') + '</title></circle>';
-                offset += seg;
+            var cx = 80, cy = 80, R = 72, r = 44, acc = -Math.PI / 2, paths = '';
+            function pt(rad, ang) {
+                return (cx + rad * Math.cos(ang)).toFixed(2) + ' ' + (cy + rad * Math.sin(ang)).toFixed(2);
             }
-            var fs = centerText.length > 13 ? 14 : centerText.length > 10 ? 16 : 19;
-            var center = '<g class="donut-total" style="pointer-events:none;"><text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" font-size="10" style="fill:var(--text-muted)">Total</text>' +
-                '<text x="' + cx + '" y="' + (cy + 13) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" style="fill:var(--text-main)">' + escapeHtml(centerText) + '</text></g>' +
+            for (var i = 0; i < slices.length; i++) {
+                var sl = slices[i];
+                var frac = sl.value / total;
+                var ttl = '<title>' + escapeHtml(sl.label + ' - ' + Math.round(frac * 100) + '%') + '</title>';
+                var attrs = ' class="donut-slice" data-label="' + escapeHtml(sl.label) + '" data-pct="' + Math.round(frac * 100) + '%" style="cursor:pointer; transition:opacity 0.15s;"';
+                if (slices.length === 1 || frac >= 0.9999) {
+                    paths += '<circle' + attrs + ' cx="' + cx + '" cy="' + cy + '" r="' + ((R + r) / 2) + '" fill="none" stroke="' + sl.color + '" stroke-width="' + (R - r) + '">' + ttl + '</circle>';
+                } else {
+                    var a0 = acc, a1 = acc + frac * 2 * Math.PI, large = frac > 0.5 ? 1 : 0;
+                    var d = 'M ' + pt(R, a0) + ' A ' + R + ' ' + R + ' 0 ' + large + ' 1 ' + pt(R, a1) +
+                        ' L ' + pt(r, a1) + ' A ' + r + ' ' + r + ' 0 ' + large + ' 0 ' + pt(r, a0) + ' Z';
+                    paths += '<path' + attrs + ' d="' + d + '" fill="' + sl.color + '" stroke="#ffffff" stroke-width="1.5">' + ttl + '</path>';
+                }
+                acc += frac * 2 * Math.PI;
+            }
+            var fs = centerText.length > 12 ? 9 : 11;
+            var center = '<text class="donut-total" x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" font-family="Georgia, serif" style="fill:var(--danger); pointer-events:none;">' + escapeHtml(centerText) + '</text>' +
                 '<g class="donut-info" style="display:none; pointer-events:none;">' +
-                    '<text class="donut-info-name" x="' + cx + '" y="' + (cy - 5) + '" text-anchor="middle" font-size="10" font-weight="700" style="font-family:var(--font-ui)" style="fill:var(--text-muted)"></text>' +
-                    '<text class="donut-info-pct" x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="19" font-weight="700" style="font-family:var(--font-ui)" style="fill:var(--title)"></text>' +
+                    '<text class="donut-info-name" x="' + cx + '" y="' + (cy - 5) + '" text-anchor="middle" font-size="10" font-weight="700" font-family="Georgia, serif" style="fill:var(--text-muted)"></text>' +
+                    '<text class="donut-info-pct" x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="19" font-weight="700" font-family="Georgia, serif" style="fill:var(--title)"></text>' +
                 '</g>';
-            return '<div style="display:flex; justify-content:center;"><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="' + escapeHtml(ariaLabel || '') + '" style="width:184px; height:184px;">' + paths + center + '</svg></div>';
+            return '<div style="display:flex; justify-content:center;"><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="' + escapeHtml(ariaLabel || '') + '" style="width:170px; height:170px;">' + paths + center + '</svg></div>';
         }
 
         // Toque em uma fatia: mostra nome e porcentagem no centro; toque de novo (ou no centro) para voltar
@@ -3164,18 +3052,6 @@ window.zeloTicker = function (raw, list) {
             return buildDonutSvg(slices, formatBRL(total), t('ovCatTitle'));
         }
 
-        // categorias ocultas no gráfico (vale enquanto o app estiver aberto)
-        var catHidden = {};
-        document.addEventListener('click', function (ev) {
-            var chip = ev.target.closest('[data-cat-toggle]');
-            if (!chip) return;
-            var cat = chip.getAttribute('data-cat-toggle');
-            if (cat) catHidden[cat] = !catHidden[cat]; else catHidden = {};
-            renderAll();
-            var again = document.querySelector('[data-cat-toggle="' + cat + '"]');
-            if (again) again.focus({ preventScroll: true });
-        });
-
         function renderOverviewTab(summary) {
             var mLabel = formatMonthMMYYYY(appState.currentMonth);
             document.getElementById('monthNumericLabel').textContent = mLabel;
@@ -3211,25 +3087,23 @@ window.zeloTicker = function (raw, list) {
                     catBox.innerHTML = '<div class="empty-box">' + escapeHtml(t('emptyCatMonth', { m: mLabel })) + '</div>';
                 } else {
                     var cHtml = '';
-                    var shown = catEntries.filter(function (e) { return !catHidden[e.category]; });
-                    var shownTotal = shown.reduce(function (sum, e) { return sum + e.total; }, 0);
-                    var denom = shownTotal > 0 ? shownTotal : 1;
+                    var denom = summary.expense > 0 ? summary.expense : 1;
                     for (var c = 0; c < catEntries.length; c++) {
-                        var row = catEntries[c], on = !catHidden[row.category];
+                        var row = catEntries[c];
                         var meta = CATEGORIES[row.category] || CATEGORIES['Outros'];
-                        var pct = on ? Math.min(100, Math.round((row.total / denom) * 100)) : 0;
-                        cHtml += '<button type="button" class="cat-row" data-cat-toggle="' + escapeHtml(row.category) + '" aria-pressed="' + on + '">' +
-                            '<span class="cat-line">' +
-                                '<span class="cat-check" aria-hidden="true"></span>' +
-                                '<span class="cat-dot" style="background:' + meta.color + ';"></span>' +
-                                '<span class="cat-name">' + escapeHtml(translateCategory(row.category)) + '</span>' +
-                                '<span class="num-tabular cat-val">' + formatBRL(row.total) + (on ? ' (' + pct + '%)' : '') + '</span>' +
-                            '</span>' +
-                            '<span class="bar-track"><span class="bar-fill" style="display:block; width:' + pct + '%; background:' + meta.color + ';"></span></span>' +
-                        '</button>';
+                        var pct = Math.min(100, Math.round((row.total / denom) * 100));
+                        cHtml += '<div>' +
+                            '<div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">' +
+                                '<span style="display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--title);">' +
+                                    '<span class="cat-dot" style="background:' + meta.color + ';"></span>' +
+                                    escapeHtml(translateCategory(row.category)) +
+                                '</span>' +
+                                '<span class="num-tabular" style="font-weight:600; color:var(--danger);">' + formatBRL(row.total) + ' (' + pct + '%)</span>' +
+                            '</div>' +
+                            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%; background:' + meta.color + ';"></div></div>' +
+                        '</div>';
                     }
-                    if (shown.length < catEntries.length) cHtml += '<button type="button" class="btn btn-secondary" data-cat-toggle="">' + escapeHtml(t('catShowAll')) + '</button>';
-                    catBox.innerHTML = (shown.length ? buildPieSvg(shown, shownTotal) : '<div class="empty-box">' + escapeHtml(t('catNone')) + '</div>') + cHtml;
+                    catBox.innerHTML = buildPieSvg(catEntries, summary.expense) + cHtml;
                 }
             }
 
@@ -3270,7 +3144,7 @@ window.zeloTicker = function (raw, list) {
                     recBox.innerHTML = '<div class="empty-box">' + escapeHtml(t('emptyMovMonth', { m: mLabel })) + '</div>';
                 } else {
                     combined.sort(function (a, b) { return a.order - b.order; });
-                    var limit = uiFlags.recentExpanded ? combined.length : Math.min(3, combined.length);
+                    var limit = uiFlags.recentExpanded ? combined.length : 1;
                     var rHtml = '';
                     for (var m = 0; m < limit; m++) {
                         var mv = combined[m];
@@ -3294,8 +3168,7 @@ window.zeloTicker = function (raw, list) {
         }
 
         function incomeItemHtml(item, dim) {
-            return '<div class="list-item-card row-compact" data-name="' + escapeHtml(normDesc(item.description)) + '" data-cat="' + escapeHtml(item.category) + '"' + (dim ? ' style="opacity:0.72; border-style:dashed;"' : '') + '>' +
-                compactRow(item, dim) +
+            return '<div class="list-item-card"' + (dim ? ' style="opacity:0.72; border-style:dashed;"' : '') + '>' +
                 '<div class="item-meta">' +
                     '<div class="item-title">' + escapeHtml(item.description) + '</div>' +
                     '<div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:4px;">' +
@@ -3312,53 +3185,6 @@ window.zeloTicker = function (raw, list) {
             '</div>';
         }
 
-        /* ===== Receitas: busca, filtro e comparação com o mês anterior ===== */
-        // categoria automática: aprende com as suas receitas; sem histórico, usa palavras-chave
-        function detectIncomeCategory(desc) {
-            var key = normDesc(desc), first = key.split(' ')[0];
-            var past = appState.transactions.filter(function (x) { return x.type === 'income'; }).reverse();
-            var hit = past.find(function (x) { return normDesc(x.description) === key; }) ||
-                (first.length >= 3 && past.find(function (x) { return normDesc(x.description).split(' ')[0] === first; }));
-            if (hit) return hit.category;
-            var low = String(desc).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-            if (/salario|ordenado|holerite|pro.?labore|salary|paycheck|sueldo|nomina|gehalt|lohn/.test(low)) return 'Salário';
-            if (/freela|frila|projeto|consultoria|servico|cliente|comissao|bico|job|project|proyecto|projekt|auftrag/.test(low)) return 'Freelance';
-            if (/bonus|13o|decimo|ferias|\bplr\b|venda|reembolso|cashback|presente|premio|restituicao|extra|refund|gift|reembolso|verkauf/.test(low)) return 'Extra';
-            return 'Outros';
-        }
-        function filterIncomes() {
-            var box = document.getElementById('incomeListContainer'), q = document.getElementById('incomeSearchInput'), f = document.getElementById('incomeFilterSelect');
-            if (!box || !q || !f) return;
-            var term = normDesc(q.value), cat = f.value, active = Boolean(term || cat), shown = 0;
-            Array.from(box.children).forEach(function (el) {
-                if (el.id === 'incomeNoResult') return;
-                var isItem = el.hasAttribute('data-cat');
-                var ok = !active || (isItem && el.getAttribute('data-name').indexOf(term) > -1 && (!cat || el.getAttribute('data-cat') === cat));
-                el.hidden = !ok; el.style.display = ok ? '' : 'none';
-                if (ok && isItem) shown++;
-            });
-            document.getElementById('incomeNoResult').hidden = !active || shown > 0;
-        }
-        function renderIncomeExtras(summary) {
-            var filter = document.getElementById('incomeFilterSelect'), chosen = filter.value;
-            filter.innerHTML = '<option value="">' + escapeHtml(t('allCats')) + '</option>' + Array.from(document.getElementById('incomeCategorySelect').options).filter(function (o) { return o.value !== 'auto'; }).map(function (o) {
-                return '<option value="' + escapeHtml(o.value) + '">' + escapeHtml(translateCategory(o.value)) + '</option>';
-            }).join('');
-            filter.value = chosen;
-            document.getElementById('incomeSearchInput').placeholder = t('incSearch');
-            var prevMonth = addMonths(summary.month, -1), prev = getMonthSummary(prevMonth).income, diff = Math.round((summary.income - prev) * 100) / 100;
-            var line = document.getElementById('incomeCompare');
-            line.hidden = !prev && !summary.income;
-            line.textContent = t(diff > 0 ? 'cmpMore' : diff < 0 ? 'cmpLess' : 'cmpSame', { v: formatBRL(Math.abs(diff)), m: formatMonthMMYYYY(prevMonth) });
-            line.style.color = diff < 0 ? 'var(--neg-text, #be123c)' : 'var(--pos-text)';
-            var none = document.createElement('div');
-            none.id = 'incomeNoResult'; none.className = 'empty-box'; none.hidden = true; none.textContent = t('noResult');
-            document.getElementById('incomeListContainer').appendChild(none);
-            filterIncomes();
-        }
-        document.addEventListener('input', function (ev) { if (ev.target.id === 'incomeSearchInput') filterIncomes(); });
-        document.addEventListener('change', function (ev) { if (ev.target.id === 'incomeFilterSelect') filterIncomes(); });
-
         function renderIncomeTab(summary) {
             document.getElementById('incomeTabTotalText').textContent = formatBRL(summary.income);
             var totalCount = summary.incomes.length + (summary.dividends > 0 ? 1 : 0);
@@ -3369,21 +3195,18 @@ window.zeloTicker = function (raw, list) {
 
             var html = '';
             if (summary.dividends > 0) {
-                html += '<div class="list-item-card row-compact">' +
-                    '<button type="button" class="item-summary" data-item="dividends" aria-expanded="' + Boolean(openItems.dividends) + '">' +
-                        '<span class="item-ico" style="background:#05966926; color:#059669;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg></span>' +
-                        '<span class="item-text"><strong>' + escapeHtml(t('dividendsShort')) + '</strong><small>' + escapeHtml(t('autoBadge')) + '</small></span>' +
-                        '<b style="color:var(--pos-text);">+ ' + formatBRL(summary.dividends) + '</b></button>' +
-                    '<div class="item-meta"><div class="item-sub">' + escapeHtml(getDividendsFormulaText(summary.month)) + '</div></div>' +
+                html += '<div class="list-item-card" style="border-color:#a7f3d0; background:var(--success-soft);">' +
+                    '<div class="item-meta">' +
+                        '<div class="item-title" style="color:var(--pos-text);">' + escapeHtml(t('dividendsTitle')) + '</div>' +
+                        '<div class="item-sub" style="color:var(--pos-text);">' + escapeHtml(getDividendsFormulaText(summary.month)) + '</div>' +
+                    '</div>' +
+                    '<div class="item-right">' +
+                        '<span class="badge badge-emerald">' + escapeHtml(t('autoBadge')) + '</span>' +
+                        '<span class="item-value" style="color:var(--pos-text);">+' + formatBRL(summary.dividends) + '</span>' +
+                    '</div>' +
                 '</div>';
             }
             html += summary.incomes.map(function (it) { return incomeItemHtml(it, false); }).join('');
-            var waiting = appState.investments.reduce(function (sum, inv) {
-                return isDividendCounted(inv, summary.month) ? sum : sum + quotasInMonth(inv, summary.month) * safeNum(inv.dividendPerShare, 0, 0);
-            }, 0);
-            if (waiting > 0) {
-                html += '<div class="list-item-card div-waiting"><span>' + escapeHtml(t('dividendsShort') + ' · ' + t('pendingShort')) + '</span><b>+ ' + formatBRL(waiting) + '</b></div>';
-            }
             if (summary.pendingIncomes.length) {
                 html += '<div class="card-sub" style="margin:10px 2px 0; font-weight:600;">' + escapeHtml(t('pendingListTitle')) + '</div>';
                 html += summary.pendingIncomes.map(function (it) { return incomeItemHtml(it, true); }).join('');
@@ -3391,51 +3214,9 @@ window.zeloTicker = function (raw, list) {
 
             if (!html) {
                 listBox.innerHTML = '<div class="empty-box">' + escapeHtml(t('incEmptyList')) + '</div>';
-            } else listBox.innerHTML = html;
-            renderIncomeExtras(summary);
-        }
-
-        /* ===== Patrimônio: detalhe do mês, saldo inicial e comparação ===== */
-        var openMonth = null;
-        function monthDetailHtml(ym) {
-            var sum = getMonthSummary(ym);
-            function top(list, sign) {
-                return (list || []).slice().sort(function (a, b) { return b.amount - a.amount; }).slice(0, 3).map(function (x) {
-                    return '<div><span>' + escapeHtml(x.description) + '</span><span>' + sign + formatBRL(x.amount) + '</span></div>';
-                }).join('');
+                return;
             }
-            var incomes = sum.incomes || appState.transactions.filter(function (x) { return x.type === 'income' && x.month === ym; });
-            var body = top(incomes, '+ ') + top(sum.expenses, '\u2212 ');
-            return '<div class="hist-detail"><strong>' + escapeHtml(t('monthTop', { m: formatMonthMMYYYY(ym) })) + '</strong>' + (body || '<div>' + escapeHtml(t('noResult')) + '</div>') + '</div>';
-        }
-        function toggleMonth(ev) {
-            var row = ev.target.closest && ev.target.closest('.hist-row');
-            if (!row || (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ')) return;
-            ev.preventDefault();
-            var ym = row.getAttribute('data-month');
-            openMonth = openMonth === ym ? null : ym;
-            renderWealthTab();
-            var again = document.querySelector('.hist-row[data-month="' + ym + '"]'); if (again) again.focus({ preventScroll: true });
-        }
-        document.addEventListener('click', toggleMonth);
-        document.addEventListener('keydown', toggleMonth);
-        function showInitCard(show) {
-            var card = document.getElementById('initCard'), btn = document.getElementById('initEditBtn');
-            card.hidden = !show; btn.setAttribute('aria-expanded', String(show));
-        }
-        document.addEventListener('click', function (ev) {
-            if (ev.target.closest('#initEditBtn')) {
-                var hidden = document.getElementById('initCard').hidden;
-                showInitCard(hidden);
-                if (hidden) document.getElementById('initialBalanceInput').focus();
-            } else if (ev.target.closest('#btnSaveInitialBalance')) setTimeout(function () { showInitCard(false); }, 0);
-        });
-        function goalPlanHtml(g) {
-            if (!g.deadline || g.reserved >= g.target) return '';
-            var a = appState.currentMonth.split('-'), b = g.deadline.split('-');
-            var n = (b[0] - a[0]) * 12 + (b[1] - a[1]);
-            var text = n < 0 ? t('goalLate') : t('goalPlan', { d: formatMonthMMYYYY(g.deadline), v: formatBRL((g.target - g.reserved) / Math.max(1, n)) });
-            return '<div class="goal-plan">' + escapeHtml(text) + '</div>';
+            listBox.innerHTML = html;
         }
 
         function renderWealthTab() {
@@ -3451,13 +3232,6 @@ window.zeloTicker = function (raw, list) {
             accEl.style.color = wealth.monthsAccumulated >= 0 ? '#6ee7b7' : '#fda4af';
 
             var stBadge = document.getElementById('wealthGrandStatusBadge');
-            var prevYm = addMonths(appState.currentMonth, -1), first = getFirstRecordMonth(), cmp = document.getElementById('wealthCompare');
-            cmp.hidden = !(first && compareYYYYMM(prevYm, first) >= 0);
-            if (!cmp.hidden) {
-                var diff = Math.round((wealth.grandTotal - getAccumulatedWealthUntil(prevYm).grandTotal) * 100) / 100;
-                cmp.textContent = t(diff > 0 ? 'cmpMore' : diff < 0 ? 'cmpLess' : 'cmpSame', { v: formatBRL(Math.abs(diff)), m: formatMonthMMYYYY(prevYm) });
-                cmp.style.color = diff < 0 ? '#fda4af' : '#6ee7b7';
-            }
             stBadge.hidden = !Math.round(wealth.grandTotal * 100);
             if (wealth.grandTotal >= 0) {
                 stBadge.textContent = t('statusPositive');
@@ -3494,25 +3268,21 @@ window.zeloTicker = function (raw, list) {
                 var padB = 22;
                 var usableH = h - padB - 10;
                 var colW = w / Math.max(1, series.points.length);
-                var barW = Math.min(9, Math.max(3, colW * 0.28));
+                var barW = Math.min(13, Math.max(4, colW * 0.34));
 
                 var barsSvg = '';
-                for (var g = 0; g < 4; g++) {
-                    var gy = 10 + usableH * g / 3;
-                    barsSvg += '<line x1="0" x2="' + w + '" y1="' + gy + '" y2="' + gy + '" stroke-dasharray="3 4" style="stroke:var(--border-soft)"/>';
-                }
                 for (var b = 0; b < series.points.length; b++) {
                     var pt = series.points[b];
                     var cx = b * colW + colW / 2;
                     var incH = Math.round((pt.income / maxVal) * usableH);
                     var expH = Math.round((pt.expense / maxVal) * usableH);
-                    barsSvg += '<rect x="' + (cx - barW - 1.5) + '" y="' + (h - padB - incH) + '" width="' + barW + '" height="' + Math.max(2, incH) + '" rx="' + Math.min(barW, Math.max(2, incH)) / 2 + '" fill="#059669"/>';
-                    barsSvg += '<rect x="' + (cx + 1) + '" y="' + (h - padB - expH) + '" width="' + barW + '" height="' + Math.max(2, expH) + '" rx="' + Math.min(barW, Math.max(2, expH)) / 2 + '" style="fill:var(--danger)"/>';
+                    barsSvg += '<rect x="' + (cx - barW - 1) + '" y="' + (h - padB - incH) + '" width="' + barW + '" height="' + Math.max(2, incH) + '" rx="2" fill="#059669"/>';
+                    barsSvg += '<rect x="' + (cx + 1) + '" y="' + (h - padB - expH) + '" width="' + barW + '" height="' + Math.max(2, expH) + '" rx="2" style="fill:var(--danger)"/>';
                     if (series.points.length <= 8 || b % 2 === 0) {
-                        barsSvg += '<text x="' + cx + '" y="' + (h - 6) + '" text-anchor="middle" font-size="9" style="fill:var(--text-muted)">' + pt.label.slice(0, 3) + pt.label.slice(-2) + '</text>';
+                        barsSvg += '<text x="' + cx + '" y="' + (h - 6) + '" text-anchor="middle" font-size="8.5" font-family="Arial, sans-serif" style="fill:var(--text-muted)">' + pt.label.slice(0, 5) + '</text>';
                     }
                 }
-                svgWrap.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto; display:block;">' + barsSvg + '</svg>';
+                svgWrap.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:132px; display:block; background:var(--bg-subtle); border-radius:12px; border:1px solid var(--border-soft);">' + barsSvg + '</svg>';
             }
 
             var tblBox = document.getElementById('historyTableContainer');
@@ -3520,15 +3290,12 @@ window.zeloTicker = function (raw, list) {
                 var tHtml = '<div class="stack-gap" style="margin-top:6px;">';
                 for (var k = 0; k < series.points.length; k++) {
                     var row = series.points[k];
-                    if (!row.income && !row.expense) continue;
-                    var ym = addMonths(appState.currentMonth, k - series.points.length + 1), opened = openMonth === ym;
-                    tHtml += '<div role="button" tabindex="0" data-month="' + ym + '" aria-expanded="' + opened + '" class="num-tabular hist-row" style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:var(--bg-subtle); border:1px solid var(--border-soft); border-radius:10px; font-size:12px;">' +
+                    tHtml += '<div class="num-tabular" style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:var(--bg-subtle); border:1px solid var(--border-soft); border-radius:10px; font-size:12px;">' +
                         '<strong style="font-weight:600;">' + escapeHtml(row.label) + '</strong>' +
-                        '<span style="color:var(--pos-text); font-weight:600;">+ ' + formatBRL(row.income) + '</span>' +
+                        '<span style="color:var(--pos-text); font-weight:600;">+' + formatBRL(row.income) + '</span>' +
                         '<span style="color:var(--danger); font-weight:600;">− ' + formatBRL(row.expense) + '</span>' +
                         '<strong style="font-weight:600; color:' + (row.balance >= 0 ? 'var(--title2)' : 'var(--danger)') + ';">' + formatBRL(row.balance) + '</strong>' +
                     '</div>';
-                    if (opened) tHtml += monthDetailHtml(ym);
                 }
                 tHtml += '</div>';
                 tblBox.innerHTML = tHtml;
@@ -3549,7 +3316,6 @@ window.zeloTicker = function (raw, list) {
                 target: Number(target.toFixed(2)),
                 reserved: Number(safeNum(raw.reserved, 0, 0, 1e12).toFixed(2)),
                 main: Boolean(raw.main),
-                deadline: isValidYYYYMM(raw.deadline) ? raw.deadline : '',
                 contributions: (Array.isArray(raw.contributions) ? raw.contributions : []).filter(function (c) {
                     return c && /^\d{4}-\d{2}-\d{2}$/.test(String(c.date)) && safeNum(c.amount, 0, 0) > 0;
                 }).slice(-500).map(function (c) {
@@ -3645,7 +3411,7 @@ window.zeloTicker = function (raw, list) {
                         var pct = Math.min(100, Math.round((g.reserved / g.target) * 100));
                         var eta = goalEtaText(g, avg);
                         var starStyle = g.main ? 'background:var(--primary-soft); color:var(--primary-text); border-color:#c4b5fd;' : '';
-                        html += '<div style="border:1px solid ' + (g.main ? 'var(--tint-border)' : 'var(--border-soft)') + '; background:' + (g.main ? 'var(--tint-bg)' : 'var(--bg-card)') + '; border-radius:14px; padding:12px 13px;">' +
+                        html += '<div style="border:1px solid ' + (g.main ? '#c4b5fd' : '#e6e1f2') + '; background:' + (g.main ? '#faf5ff' : '#ffffff') + '; border-radius:14px; padding:12px 13px;">' +
                             '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
                                 '<div class="item-meta">' +
                                     '<div class="item-title">' + escapeHtml(g.name) + '</div>' +
@@ -3667,7 +3433,6 @@ window.zeloTicker = function (raw, list) {
                                 (done ? '' : '<span class="num-tabular" style="font-weight:600; color:var(--title2);">' + escapeHtml(t('goalRemaining', { v: formatBRL(g.target - g.reserved) })) + '</span>') +
                             '</div>' +
                             (eta ? '<div style="margin-top:4px; font-size: 12px; color:var(--text-muted);">' + escapeHtml(eta) + '</div>' : '') +
-                            goalPlanHtml(g) +
                             '<button type="button" class="btn-secondary" data-action="goal-add" data-id="' + escapeHtml(g.id) + '" style="width:100%; margin-top:10px; display:flex; align-items:center; justify-content:center; gap:6px;">' +
                                 '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
                                 escapeHtml(t('goalAddBtn')) + '</button>' +
@@ -3705,7 +3470,6 @@ window.zeloTicker = function (raw, list) {
             document.getElementById('goalNameInput').value = goal ? goal.name : '';
             document.getElementById('goalTargetInput').value = goal ? goal.target.toFixed(2).replace('.', decSep()) : '';
             document.getElementById('goalReservedInput').value = goal ? goal.reserved.toFixed(2).replace('.', decSep()) : '';
-            document.getElementById('goalDeadlineInput').value = goal && goal.deadline ? goal.deadline : '';
             document.getElementById('goalModalHeading').textContent = goal ? t('goalModalEdit') : t('goalModalNew');
             document.getElementById('btnDeleteGoal').style.visibility = goal ? 'visible' : 'hidden';
             openModal('goalModal');
@@ -4416,8 +4180,8 @@ window.zeloTicker = function (raw, list) {
             badge.style.display = '';
             badge.textContent = t('dgStatus' + d.status);
             badge.className = 'badge ' + DIAG_BADGE[d.status];
-            if (openBtn) openBtn.style.display = d.findings.length > 1 ? '' : 'none';
-            box.innerHTML = d.findings.slice(0, 1).map(function (f) { return diagRowHtml(f, true); }).join('');
+            if (openBtn) openBtn.style.display = d.findings.length > 3 ? '' : 'none';
+            box.innerHTML = d.findings.slice(0, 3).map(function (f) { return diagRowHtml(f, true); }).join('');
         }
 
         function openDiagnosisModal() {
@@ -4745,7 +4509,6 @@ window.zeloTicker = function (raw, list) {
                 document.getElementById('editInvInitQuotas').value = String(safeNum(inv.initialQuantity, 0)).replace('.', decSep());
                 document.getElementById('editInvBoughtQuotas').value = String(safeNum(inv.purchasedQuantity, 0)).replace('.', decSep());
                 document.getElementById('editInvDividend').value = String(safeNum(inv.dividendPerShare, 0)).replace('.', decSep());
-                document.getElementById('editInvPayDay').value = inv.payDay || '';
 
                 txFields.style.display = 'none';
                 invFields.style.display = 'block';
@@ -4815,8 +4578,8 @@ window.zeloTicker = function (raw, list) {
                 var ym = uiFlags.pickerYear + '-' + mm;
                 var isCur = ym === activeYm;
                 html += '<button type="button" data-pick-ym="' + ym + '" style="padding:11px 6px; border-radius:12px; border:1px solid ' +
-                    (isCur ? '#6d28d9' : 'var(--border-soft)') + '; background:' + (isCur ? '#6d28d9' : 'var(--bg-subtle)') + '; color:' +
-                    (isCur ? '#ffffff' : 'var(--text-main)') + '; font-family:var(--font-serif); font-size:13.5px; font-weight:600; cursor:pointer; touch-action:manipulation;">' +
+                    (isCur ? '#6d28d9' : '#e6e1f2') + '; background:' + (isCur ? '#6d28d9' : '#faf9fd') + '; color:' +
+                    (isCur ? '#ffffff' : '#2e1065') + '; font-family:var(--font-serif); font-size:13.5px; font-weight:600; cursor:pointer; touch-action:manipulation;">' +
                     mm + '/' + uiFlags.pickerYear + '</button>';
             }
             gridEl.innerHTML = html;
@@ -5525,17 +5288,6 @@ window.zeloTicker = function (raw, list) {
                         return;
                     }
 
-                    if (act === 'toggle-inv-counted' && itemId) {
-                        appState.investments.forEach(function (inv) {
-                            if (inv.id !== itemId) return;
-                            inv.overrides = inv.overrides || {};
-                            inv.overrides[appState.currentMonth] = !isDividendCounted(inv, appState.currentMonth);
-                        });
-                        saveState();
-                        renderAll();
-                        return;
-                    }
-
                     if (act === 'edit-inv' && itemId) {
                         openEditEntity('investment', itemId);
                         return;
@@ -5773,12 +5525,6 @@ window.zeloTicker = function (raw, list) {
             document.getElementById('invTickerInput').addEventListener('input', syncInvDividendField);
             document.addEventListener('zelo:rendered', syncInvDividendField);
 
-            document.getElementById('investmentForm').addEventListener('submit', function () {
-                // fecha o cadastro depois que o ativo é salvo
-                setTimeout(function () {
-                    if (!document.getElementById('invTickerInput').value) { invFormOpen = false; renderInvestExtras(); }
-                }, 0);
-            });
             document.getElementById('investmentForm').addEventListener('submit', function (ev) {
                 ev.preventDefault();
                 var ticker = document.getElementById('invTickerInput').value.trim().toUpperCase();
@@ -5788,9 +5534,6 @@ window.zeloTicker = function (raw, list) {
                 if (isNaN(divVal) || divVal < 0) { showToast(t('toastInitBalInvalid')); return; }
 
                 upsertInvestmentQuota(ticker, 0, 0, divVal);
-                var created = findInvByTicker(ticker), day = document.getElementById('invPayDayInput');
-                if (created) created.payDay = parsePayDay(day.value);
-                day.value = '';
                 document.getElementById('invTickerInput').value = '';
                 document.getElementById('invDividendInput').value = '';
                 syncInvDividendField();
@@ -5950,8 +5693,7 @@ window.zeloTicker = function (raw, list) {
                 ev.preventDefault();
                 var desc = sanitizePlainText(document.getElementById('incomeDescInput').value, 120);
                 var amount = parseBRNumber(document.getElementById('incomeAmountInput').value);
-                var cat = document.getElementById('incomeCategorySelect').value;
-                if (!cat || cat === 'auto') cat = detectIncomeCategory(desc);
+                var cat = document.getElementById('incomeCategorySelect').value || 'Sal\u00e1rio';
 
                 if (!desc || isNaN(amount) || amount <= 0) {
                     showToast(t('toastInitBalInvalid'));
@@ -6113,7 +5855,6 @@ window.zeloTicker = function (raw, list) {
                             appState.goals[gi].name = gname;
                             appState.goals[gi].target = Number(gtarget.toFixed(2));
                             appState.goals[gi].reserved = Number(gres.toFixed(2));
-                            appState.goals[gi].deadline = document.getElementById('goalDeadlineInput').value;
                             break;
                         }
                     }
@@ -6124,8 +5865,7 @@ window.zeloTicker = function (raw, list) {
                         name: gname,
                         target: Number(gtarget.toFixed(2)),
                         reserved: Number(gres.toFixed(2)),
-                        main: !hasMain,
-                        deadline: document.getElementById('goalDeadlineInput').value
+                        main: !hasMain
                     });
                 }
                 closeModal('goalModal');
@@ -6148,7 +5888,6 @@ window.zeloTicker = function (raw, list) {
                             appState.investments[i].initialQuantity = safeNum(parseBRNumber(document.getElementById('editInvInitQuotas').value), 0, 0);
                             appState.investments[i].purchasedQuantity = safeNum(parseBRNumber(document.getElementById('editInvBoughtQuotas').value), 0, 0);
                             appState.investments[i].dividendPerShare = safeNum(parseBRNumber(document.getElementById('editInvDividend').value), 0, 0);
-                            appState.investments[i].payDay = parsePayDay(document.getElementById('editInvPayDay').value);
                             appState.investments[i].lots = [];
                             break;
                         }
@@ -6400,8 +6139,7 @@ window.zeloTicker = function (raw, list) {
             document.addEventListener('touchstart', function (e) {
                 var c = e.target && e.target.closest ? e.target.closest('.modal-card') : null;
                 if (card && card !== c) reset(false);
-                // na revisão da fatura quem rola é a lista interna, então o efeito fica desligado
-                if (!c || c.classList.contains('inv-sheet') || e.touches.length !== 1) { card = null; return; }
+                if (!c || e.touches.length !== 1) { card = null; return; }
                 card = c; prevY = e.touches[0].clientY; mode = 0;
                 card.style.transition = 'none';
             }, { passive: true });
